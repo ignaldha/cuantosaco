@@ -1,0 +1,2976 @@
+<!DOCTYPE html>
+<html lang="es-CL" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuantoSaco · PAES + Notas Chile</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración Tailwind para Modo Oscuro Nativo -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            appbg: '#09090b',
+            cardbg: '#121216',
+            elevated: '#18181d',
+            borderdark: '#27272a',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="min-h-screen bg-[#09090b] text-zinc-100 font-sans antialiased selection:bg-blue-500/30 selection:text-white overflow-x-hidden">
+
+  <!-- Destello ambiental superior sutil -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-80 overflow-hidden">
+    <div class="mx-auto h-64 w-full max-w-2xl -translate-y-24 rounded-full bg-gradient-to-r from-blue-600/15 via-emerald-500/12 to-amber-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- ================= BARRA SUPERIOR FIJA (HEADER + 3 PESTAÑAS) ================= -->
+  <div class="sticky top-0 z-40 border-b border-[#27272a] bg-[#09090b]/92 backdrop-blur-xl">
+    <div class="mx-auto w-full max-w-2xl px-3.5 pt-3 pb-2.5 sm:px-5">
+      <!-- Header con Logo y Badge -->
+      <header class="mb-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-emerald-500 text-white shadow-lg shadow-blue-500/20 ring-1 ring-white/15">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h3m5 5H7a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v12a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">CuantoSaco</h1>
+              <span class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wide text-emerald-300">
+                PAES + Notas Chile
+              </span>
+            </div>
+            <p class="text-[11px] text-zinc-400">112 carreras · 22 universidades · Escala 100–1000</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3 Pestañas Principales -->
+      <nav class="grid grid-cols-3 gap-1.5 rounded-2xl border border-[#27272a] bg-[#121216] p-1" aria-label="Herramientas principales">
+        <button
+          id="tabBtn-ponderado"
+          type="button"
+          onclick="switchTab('ponderado')"
+          class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-xl px-2 py-2.5 text-[11px] sm:text-sm font-bold transition-all duration-200"
+        >
+          <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span class="truncate">Ponderado PAES</span>
+        </button>
+
+        <button
+          id="tabBtn-meta"
+          type="button"
+          onclick="switchTab('meta')"
+          class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-xl px-2 py-2.5 text-[11px] sm:text-sm font-semibold transition-all duration-200"
+        >
+          <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span class="truncate">¿Cuánto necesito?</span>
+        </button>
+
+        <button
+          id="tabBtn-examen"
+          type="button"
+          onclick="switchTab('examen')"
+          class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-xl px-2 py-2.5 text-[11px] sm:text-sm font-semibold transition-all duration-200"
+        >
+          <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="truncate">Nota Examen</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ================= CONTENEDOR PRINCIPAL ================= -->
+  <div class="mx-auto flex min-h-[calc(100vh-132px)] w-full max-w-2xl flex-col px-3.5 pb-12 pt-4 sm:px-5">
+
+    <main class="flex-1 space-y-4">
+
+      <!-- ================================================================
+           PESTAÑA 1: PONDERADO PAES + BUSCADOR INTELIGENTE DE CARRERAS
+           ================================================================ -->
+      <section id="panel-ponderado" class="space-y-4">
+
+        <!-- A) TARJETA BUSCADOR INTELIGENTE DE UNIVERSIDAD Y CARRERA -->
+        <div class="rounded-3xl border border-[#27272a] bg-[#121216] p-4 space-y-3.5">
+          <!-- Título + Botón desplegar catálogo -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="text-sm font-bold text-white">Buscador de Carreras y Ues</h2>
+                <p id="catalogCounterSubtitle" class="text-[11px] text-zinc-400">Busca por carrera, universidad o sigla</p>
+              </div>
+            </div>
+
+            <button
+              id="toggleListBtn"
+              type="button"
+              onclick="toggleResultsList()"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-[#27272a] bg-[#18181d] px-3 py-2 text-xs font-semibold text-zinc-200 hover:border-blue-500/50 hover:text-white active:scale-[0.98] transition-all"
+            >
+              <span id="toggleListBtnLabel">Ver lista</span>
+              <svg id="toggleListChevron" class="h-3.5 w-3.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Input de Búsqueda en Vivo -->
+          <div class="relative">
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+            </div>
+            <input
+              id="careerSearchInput"
+              type="text"
+              autocomplete="off"
+              oninput="onSearchInput(this.value)"
+              onfocus="openResultsList()"
+              placeholder="Ej: Medicina, Beauchef, PUC, USACH, Minas, UdeC..."
+              class="w-full rounded-2xl border border-[#27272a] bg-[#09090b] py-3 pl-10 pr-10 text-base sm:text-sm text-white placeholder-zinc-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              onclick="clearSearch()"
+              aria-label="Limpiar búsqueda"
+              class="hidden absolute inset-y-0 right-0 items-center pr-3.5 text-zinc-400 hover:text-white"
+            >
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-zinc-800">
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Chips horizontales desplazables por Área -->
+          <div id="areaChipsContainer" class="flex items-center gap-1.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <!-- Generados dinámicamente por JS -->
+          </div>
+
+          <!-- Selector de Universidad + Botón Crear mi carrera -->
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-12">
+            <div class="relative sm:col-span-7">
+              <select
+                id="uniFilterSelect"
+                onchange="onUniFilterChange(this.value)"
+                aria-label="Filtrar por Universidad"
+                class="w-full appearance-none rounded-2xl border border-[#27272a] bg-[#09090b] px-3.5 py-2.5 pr-9 text-sm font-semibold text-zinc-100 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+              >
+                <!-- Generado por JS -->
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-zinc-400">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="toggleCustomBuilder()"
+              class="sm:col-span-5 flex items-center justify-center gap-1.5 rounded-2xl border border-blue-500/35 bg-blue-500/12 px-3.5 py-2.5 text-xs font-bold text-blue-300 hover:bg-blue-500/20 hover:text-white active:scale-[0.99] transition-all"
+            >
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span class="truncate">Modo Personalizado</span>
+            </button>
+          </div>
+
+          <!-- PANEL: CREAR MI CARRERA / MODO PERSONALIZADO -->
+          <div id="customBuilderPanel" class="hidden rounded-2xl border border-blue-500/35 bg-[#09090b] p-4 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-white">Crear carrera personalizada</h3>
+                <p class="text-[11px] text-zinc-400">Arma tus propios porcentajes y guárdala en Favoritas</p>
+              </div>
+              <button
+                type="button"
+                onclick="toggleCustomBuilder(false)"
+                class="flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-800/80 text-zinc-400 hover:text-white"
+                aria-label="Cerrar modo personalizado"
+              >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <div class="sm:col-span-2">
+                <label for="customCareerName" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">Nombre de la carrera</label>
+                <input
+                  id="customCareerName"
+                  type="text"
+                  placeholder="Ej: Ing. Civil Eléctrica"
+                  class="mt-1 w-full rounded-xl border border-[#27272a] bg-[#121216] px-3 py-2.5 text-sm font-semibold text-white placeholder-zinc-500 focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="customUniSigla" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">Sigla U / Sede</label>
+                <input
+                  id="customUniSigla"
+                  type="text"
+                  placeholder="Ej: UCH / ULS"
+                  class="mt-1 w-full rounded-xl border border-[#27272a] bg-[#121216] px-3 py-2.5 text-sm font-semibold text-white placeholder-zinc-500 focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div>
+                <label for="customCutoff" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">Puntaje de corte propio</label>
+                <input
+                  id="customCutoff"
+                  type="text"
+                  inputmode="decimal"
+                  value="750"
+                  placeholder="Ej: 765,5"
+                  class="mt-1 w-full rounded-xl border border-[#27272a] bg-[#121216] px-3 py-2.5 text-sm font-bold text-white focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="customElectiva" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">Prueba electiva</label>
+                <select
+                  id="customElectiva"
+                  class="mt-1 w-full rounded-xl border border-[#27272a] bg-[#121216] px-3 py-2.5 text-sm font-semibold text-white focus:border-blue-500 focus:outline-none"
+                >
+                  <option value="ciencias">Requiere Ciencias</option>
+                  <option value="historia">Requiere Historia</option>
+                  <option value="ambas">Acepta Ciencias o Historia</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Grid de porcentajes libres con suma en vivo -->
+            <div>
+              <div class="mb-2 flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Porcentajes (deben sumar 100%)</span>
+                <span id="customSumBadge" class="rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  Total: 100%
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                <div>
+                  <label class="block text-[10px] font-bold text-zinc-400 mb-1 text-center">NEM %</label>
+                  <input id="cw-nem" type="text" inputmode="decimal" value="15" oninput="updateCustomBuilderSum()" class="w-full rounded-xl border border-[#27272a] bg-[#121216] py-2 text-center text-sm font-bold text-white focus:border-blue-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-zinc-400 mb-1 text-center">Rank %</label>
+                  <input id="cw-ranking" type="text" inputmode="decimal" value="20" oninput="updateCustomBuilderSum()" class="w-full rounded-xl border border-[#27272a] bg-[#121216] py-2 text-center text-sm font-bold text-white focus:border-blue-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-zinc-400 mb-1 text-center">Lect %</label>
+                  <input id="cw-cl" type="text" inputmode="decimal" value="15" oninput="updateCustomBuilderSum()" class="w-full rounded-xl border border-[#27272a] bg-[#121216] py-2 text-center text-sm font-bold text-white focus:border-blue-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-zinc-400 mb-1 text-center">M1 %</label>
+                  <input id="cw-m1" type="text" inputmode="decimal" value="30" oninput="updateCustomBuilderSum()" class="w-full rounded-xl border border-[#27272a] bg-[#121216] py-2 text-center text-sm font-bold text-white focus:border-blue-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-zinc-400 mb-1 text-center">M2 %</label>
+                  <input id="cw-m2" type="text" inputmode="decimal" value="10" oninput="updateCustomBuilderSum()" class="w-full rounded-xl border border-[#27272a] bg-[#121216] py-2 text-center text-sm font-bold text-white focus:border-blue-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-zinc-400 mb-1 text-center">Elec %</label>
+                  <input id="cw-elec" type="text" inputmode="decimal" value="10" oninput="updateCustomBuilderSum()" class="w-full rounded-xl border border-[#27272a] bg-[#121216] py-2 text-center text-sm font-bold text-white focus:border-blue-500 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <div id="customBuilderError" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-300"></div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 pt-1">
+              <button
+                type="button"
+                onclick="applyCustomCareer(false)"
+                class="rounded-2xl border border-[#27272a] bg-[#18181d] px-4 py-2.5 text-xs font-bold text-zinc-100 hover:bg-zinc-800 transition-colors"
+              >
+                Usar ahora sin guardar
+              </button>
+              <button
+                type="button"
+                onclick="applyCustomCareer(true)"
+                class="rounded-2xl bg-gradient-to-r from-blue-600 to-emerald-500 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition-all"
+              >
+                ⭐ Guardar en Favoritas y usar
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL INTERACTIVO DE RESULTADOS (Scrolleable máx ~260px) -->
+          <div id="resultsListWrapper" class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <span id="resultsCountText" class="text-[11px] font-semibold text-zinc-400">Mostrando 112 carreras</span>
+              <button
+                id="resetFiltersBtn"
+                type="button"
+                onclick="resetAllFilters()"
+                class="hidden text-[11px] font-bold text-blue-400 hover:text-blue-300"
+              >
+                Limpiar filtros
+              </button>
+            </div>
+
+            <div
+              id="resultsListContainer"
+              class="max-h-[260px] space-y-1.5 overflow-y-auto rounded-2xl border border-[#27272a] bg-[#09090b] p-1.5"
+            >
+              <!-- Ítems renderizados por JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- B) TARJETA DE RESULTADO EN TIEMPO REAL + CARRERA SELECCIONADA -->
+        <div id="pondResultCard" class="relative overflow-hidden rounded-3xl border border-blue-500/30 bg-[#121216] p-4 sm:p-5 transition-all duration-300">
+          <!-- Cabecera de carrera seleccionada + botón favorita -->
+          <div class="flex items-start justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="selectedUniBadge" class="inline-flex items-center rounded-lg px-2 py-0.5 text-[11px] font-extrabold tracking-wide">
+                  PUC
+                </span>
+                <span id="selectedAreaLabel" class="text-[11px] font-semibold text-zinc-400">Ingeniería</span>
+              </div>
+              <h3 id="selectedCareerTitle" class="mt-1 text-base sm:text-lg font-extrabold leading-snug text-white">
+                Ingeniería Plan Común
+              </h3>
+            </div>
+
+            <button
+              id="selectedFavBtn"
+              type="button"
+              onclick="toggleFavoriteSelected()"
+              aria-label="Marcar carrera como favorita"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#27272a] bg-[#18181d] text-lg transition-all hover:border-amber-400/50 active:scale-95"
+            >
+              ☆
+            </button>
+          </div>
+
+          <!-- Badges de requisitos de la carrera -->
+          <div id="selectedBadgesContainer" class="mt-2.5 flex flex-wrap items-center gap-1.5">
+            <!-- Rellenado dinámicamente -->
+          </div>
+
+          <!-- Puntaje Ponderado Grande + Suma % -->
+          <div class="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-[#27272a] pt-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Tu Puntaje Ponderado</p>
+              <div class="mt-0.5 flex items-baseline gap-2">
+                <span id="pondFinalScore" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+                  812,5
+                </span>
+                <span class="text-sm font-bold text-zinc-400">pts</span>
+              </div>
+            </div>
+
+            <div id="pondSumBadge" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold">
+              <!-- ✓ Total: 100% -->
+            </div>
+          </div>
+
+          <!-- Comparación directa contra Corte Referencial + Edición Inline -->
+          <div class="mt-4 rounded-2xl border border-[#27272a] bg-[#09090b] p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="pondCutoffDiffText" class="text-xs sm:text-sm font-bold text-emerald-400">
+                +12,5 pts sobre el corte ref.
+              </div>
+
+              <!-- Corte actual + botón inline Editar corte -->
+              <div id="cutoffDisplayGroup" class="flex items-center gap-1.5">
+                <span id="pondCutoffRefLabel" class="text-xs font-semibold text-zinc-300">
+                  Corte ref: 886,9
+                </span>
+                <button
+                  type="button"
+                  onclick="openInlineCutoffEditor()"
+                  class="inline-flex items-center gap-1 rounded-lg border border-[#27272a] bg-[#18181d] px-2 py-1 text-[11px] font-bold text-blue-400 hover:border-blue-500/50 hover:text-blue-300 transition-colors"
+                >
+                  <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                  <span>Editar corte</span>
+                </button>
+              </div>
+
+              <!-- Editor inline del corte -->
+              <div id="cutoffEditGroup" class="hidden flex items-center gap-1.5">
+                <input
+                  id="inlineCutoffInput"
+                  type="text"
+                  inputmode="decimal"
+                  onkeydown="if(event.key==='Enter') saveInlineCutoff()"
+                  class="w-24 rounded-lg border border-blue-500 bg-[#121216] px-2 py-1 text-center text-xs font-bold text-white focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onclick="saveInlineCutoff()"
+                  class="rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-zinc-950 hover:bg-emerald-400"
+                >
+                  OK
+                </button>
+                <button
+                  id="resetCutoffBtn"
+                  type="button"
+                  onclick="resetInlineCutoff()"
+                  title="Restaurar corte original"
+                  class="hidden rounded-lg border border-[#27272a] bg-[#18181d] px-2 py-1 text-[11px] font-semibold text-zinc-300 hover:text-white"
+                >
+                  Orig.
+                </button>
+                <button
+                  type="button"
+                  onclick="closeInlineCutoffEditor()"
+                  class="rounded-lg px-1.5 py-1 text-xs font-bold text-zinc-400 hover:text-white"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Barra visual 100 - 1000 con marcador del corte -->
+            <div>
+              <div class="relative h-3 w-full rounded-full bg-[#18181d] ring-1 ring-[#27272a]">
+                <div
+                  id="pondProgressBar"
+                  class="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-300"
+                  style="width: 78%"
+                ></div>
+                <div
+                  id="pondCutoffMarker"
+                  class="absolute -top-1 -bottom-1 w-0.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)] transition-all duration-300"
+                  style="left: 87%"
+                  title="Puntaje de corte referencial"
+                ></div>
+              </div>
+              <div class="mt-1.5 flex justify-between text-[10px] font-semibold text-zinc-500">
+                <span>100</span>
+                <span class="text-zinc-400">Línea blanca = Corte</span>
+                <span>1000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Switch Inteligente Ciencias / Historia (solo cuando electiva === 'ambas') -->
+          <div id="electiveChoiceWrapper" class="mt-3.5 hidden rounded-2xl border border-blue-500/25 bg-blue-500/10 p-3 space-y-2">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div class="text-xs text-blue-100">
+                <span class="font-bold text-white">Electiva flexible:</span> acepta Ciencias o Historia
+              </div>
+              <div class="grid grid-cols-2 gap-1 rounded-xl border border-[#27272a] bg-[#09090b] p-1 shrink-0">
+                <button
+                  id="electiveBtn-ciencias"
+                  type="button"
+                  onclick="setElectiveChoice('ciencias')"
+                  class="rounded-lg px-3 py-1.5 text-xs font-bold transition-all"
+                >
+                  Usar Ciencias
+                </button>
+                <button
+                  id="electiveBtn-historia"
+                  type="button"
+                  onclick="setElectiveChoice('historia')"
+                  class="rounded-lg px-3 py-1.5 text-xs font-bold transition-all"
+                >
+                  Usar Historia
+                </button>
+              </div>
+            </div>
+            <!-- Recomendación automática según puntajes ingresados -->
+            <div id="bestElectiveHint" class="hidden flex items-center justify-between gap-2 rounded-xl bg-[#09090b]/80 px-3 py-1.5 text-[11px]">
+              <!-- Generado por JS -->
+            </div>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <button
+              type="button"
+              onclick="jumpToMetaFromPonderado()"
+              class="flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-500 active:scale-[0.99] transition-all"
+            >
+              <span>¿Cuánto me falta?</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="copyPonderadoResult()"
+              class="flex items-center justify-center gap-2 rounded-2xl border border-[#27272a] bg-[#18181d] px-4 py-3 text-sm font-bold text-zinc-100 hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-300 active:scale-[0.99] transition-all"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span>Copiar para WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- C) INPUTS DE PUNTAJES Y PONDERACIONES -->
+        <div class="rounded-3xl border border-[#27272a] bg-[#121216] p-4 sm:p-5">
+          <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Tus puntajes PAES</h3>
+              <p class="text-[11px] text-zinc-400">Se guardan solos en tu dispositivo (100 a 1000)</p>
+            </div>
+            <button
+              id="toggleEditWeightsBtn"
+              type="button"
+              onclick="toggleEditWeights()"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-[#27272a] bg-[#18181d] px-3 py-2 text-xs font-bold text-zinc-200 hover:border-blue-500/50 hover:text-white transition-all"
+            >
+              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span id="toggleEditWeightsLabel">Editar %</span>
+            </button>
+          </div>
+
+          <!-- Cabecera de columnas -->
+          <div class="mb-2 grid grid-cols-12 items-center gap-2 px-1 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+            <div class="col-span-5 sm:col-span-6">Factor / Prueba</div>
+            <div class="col-span-4 sm:col-span-3 text-center">Puntaje</div>
+            <div class="col-span-3 text-center">Peso %</div>
+          </div>
+
+          <!-- Filas activas -->
+          <div id="pondActiveRows" class="space-y-2">
+            <!-- Generado por JS -->
+          </div>
+
+          <!-- Sección colapsable de pruebas con 0% -->
+          <div id="pondZeroSection" class="mt-3 hidden">
+            <button
+              type="button"
+              onclick="toggleZeroRows()"
+              class="flex w-full items-center justify-between rounded-2xl border border-dashed border-[#27272a] bg-[#09090b]/70 px-3.5 py-2.5 text-xs font-semibold text-zinc-400 hover:border-zinc-600 hover:text-zinc-200 transition-all"
+            >
+              <span id="pondZeroToggleText">Pruebas no ponderadas (0%)</span>
+              <svg id="pondZeroChevron" class="h-4 w-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="pondZeroRows" class="mt-2 hidden space-y-2">
+              <!-- Generado por JS -->
+            </div>
+          </div>
+
+          <!-- Validación de rangos -->
+          <div id="pondValidationMsg" class="mt-3 hidden rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs font-medium text-amber-300"></div>
+
+          <!-- Footer de acciones rápidas -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#27272a] pt-3">
+            <button
+              id="restoreCareerWeightsBtn"
+              type="button"
+              onclick="restoreCurrentCareerWeights()"
+              class="hidden text-xs font-bold text-blue-400 hover:text-blue-300 transition-colors"
+            >
+              Restaurar % originales
+            </button>
+            <button
+              type="button"
+              onclick="resetDemoScores()"
+              class="ml-auto rounded-xl px-2.5 py-1.5 text-xs font-semibold text-zinc-400 hover:bg-white/5 hover:text-zinc-200 transition-colors"
+            >
+              Restablecer puntajes de ejemplo
+            </button>
+          </div>
+        </div>
+
+        <!-- Nota discreta y honesta -->
+        <p class="px-2 text-center text-[11px] leading-relaxed text-zinc-500">
+          Cortes y ponderaciones referenciales (escala 100–1000). Revisa siempre las cifras oficiales en acceso.mineduc.cl y demre.cl.
+        </p>
+      </section>
+
+
+      <!-- ================================================================
+           PESTAÑA 2: ¿CUÁNTO NECESITO? (DESPEJAR PRUEBA PAES)
+           ================================================================ -->
+      <section id="panel-meta" class="hidden space-y-4">
+
+        <!-- Banner de Carrera Cargada + Botón Traer datos -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#27272a] bg-[#121216] px-4 py-3">
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Carrera cargada</p>
+            <p id="metaLoadedCareerLabel" class="truncate text-sm font-bold text-white">
+              PUC · Ingeniería Plan Común
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="syncFromPonderadoToMeta(true)"
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-blue-500/35 bg-blue-500/15 px-3 py-2 text-xs font-bold text-blue-300 hover:bg-blue-500/25 active:scale-95 transition-all"
+          >
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Traer de Ponderado</span>
+          </button>
+        </div>
+
+        <!-- Tarjeta Resultado Principal -->
+        <div id="metaResultCard" class="rounded-3xl border border-blue-500/30 bg-[#121216] p-4 sm:p-5 transition-all duration-300">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p id="metaResultLabel" class="text-xs font-bold uppercase tracking-wider text-blue-400">
+                Para llegar a 886,9 pts necesitas en M1
+              </p>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span id="metaRequiredScore" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                  890 pts
+                </span>
+              </div>
+            </div>
+            <span id="metaDifficultyBadge" class="inline-flex items-center rounded-full px-3 py-1.5 text-xs font-bold">
+              <!-- Rellenado por JS -->
+            </span>
+          </div>
+
+          <p id="metaResultMessage" class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+            <!-- Rellenado por JS -->
+          </p>
+
+          <!-- Barra de exigencia -->
+          <div id="metaBarWrapper" class="mt-4">
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-[#09090b] ring-1 ring-[#27272a]">
+              <div id="metaDifficultyBar" class="h-full rounded-full transition-all duration-300" style="width: 75%"></div>
+            </div>
+            <div class="mt-1.5 flex justify-between text-[10px] font-semibold text-zinc-500">
+              <span>Accesible (≤700)</span>
+              <span>Exigente (≤850)</span>
+              <span>Máximo (1000)</span>
+            </div>
+          </div>
+
+          <div class="mt-4 border-t border-[#27272a] pt-4">
+            <button
+              type="button"
+              onclick="copyMetaResult()"
+              class="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#27272a] bg-[#18181d] px-4 py-3 text-sm font-bold text-zinc-100 hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-300 active:scale-[0.99] transition-all"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span>Copiar para WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Configuración: Corte Objetivo + Prueba a Despejar -->
+        <div class="rounded-3xl border border-[#27272a] bg-[#121216] p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="metaTargetInput" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  Puntaje de Corte Objetivo
+                </label>
+                <span id="metaCutoffHint" class="text-[11px] font-semibold text-emerald-400">
+                  Ref: 886,9
+                </span>
+              </div>
+              <div class="relative mt-1.5">
+                <input
+                  id="metaTargetInput"
+                  type="text"
+                  inputmode="decimal"
+                  value="886,9"
+                  oninput="calculateMeta()"
+                  placeholder="Ej: 850"
+                  class="w-full rounded-2xl border border-[#27272a] bg-[#09090b] px-4 py-3 pr-12 text-base font-bold text-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                />
+                <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-zinc-500">pts</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="metaUnknownSelect" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                ¿Qué prueba quieres despejar?
+              </label>
+              <div class="relative mt-1.5">
+                <select
+                  id="metaUnknownSelect"
+                  onchange="onMetaUnknownChange(this.value)"
+                  class="w-full appearance-none rounded-2xl border border-blue-500/40 bg-[#09090b] px-4 py-3 pr-10 text-base sm:text-sm font-bold text-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                ></select>
+                <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-blue-400">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Atajos rápidos de meta -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="mr-1 text-[11px] font-semibold text-zinc-500">Metas rápidas:</span>
+            <button id="metaRefQuickBtn" type="button" onclick="applyMetaRefCutoff()" class="rounded-xl border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition-colors">Corte ref</button>
+            <button type="button" onclick="setMetaTarget(700)" class="rounded-xl border border-[#27272a] bg-[#18181d] px-2.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition-colors">700</button>
+            <button type="button" onclick="setMetaTarget(800)" class="rounded-xl border border-[#27272a] bg-[#18181d] px-2.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition-colors">800</button>
+            <button type="button" onclick="setMetaTarget(880)" class="rounded-xl border border-[#27272a] bg-[#18181d] px-2.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition-colors">880</button>
+            <button type="button" onclick="setMetaTarget(930)" class="rounded-xl border border-[#27272a] bg-[#18181d] px-2.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition-colors">930</button>
+          </div>
+        </div>
+
+        <!-- Otros puntajes activos -->
+        <div class="rounded-3xl border border-[#27272a] bg-[#121216] p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Tus otros puntajes</h3>
+              <p class="text-[11px] text-zinc-400">Edita cualquiera para simular distintos escenarios</p>
+            </div>
+            <span id="metaSumBadge" class="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold"></span>
+          </div>
+
+          <div id="metaRowsContainer" class="space-y-2">
+            <!-- Generado por JS -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================================================================
+           PESTAÑA 3: NOTA EXAMEN (ESCALA CHILENA 1.0 A 7.0)
+           ================================================================ -->
+      <section id="panel-examen" class="hidden space-y-4">
+
+        <!-- Tarjeta Resultado Nota Examen -->
+        <div id="examResultCard" class="rounded-3xl border border-emerald-500/30 bg-[#121216] p-4 sm:p-5 transition-all duration-300">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p id="examResultLabel" class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                Nota necesaria en el examen (30%)
+              </p>
+              <div class="mt-1 flex items-baseline gap-2.5">
+                <span id="examNeededGrade" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+                  1,2
+                </span>
+                <span id="examExactSub" class="text-xs font-medium text-zinc-400"></span>
+              </div>
+            </div>
+            <span id="examStatusBadge" class="inline-flex items-center rounded-full px-3 py-1.5 text-xs font-bold"></span>
+          </div>
+
+          <p id="examResultMessage" class="mt-2.5 text-sm leading-relaxed text-zinc-300"></p>
+
+          <!-- Barra escala 1.0 a 7.0 con marca en 4.0 -->
+          <div id="examBarWrapper" class="mt-4">
+            <div class="relative h-2.5 w-full overflow-hidden rounded-full bg-[#09090b] ring-1 ring-[#27272a]">
+              <div class="absolute left-1/2 top-0 z-10 h-full w-0.5 bg-zinc-500" title="Nota 4,0"></div>
+              <div id="examProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 25%"></div>
+            </div>
+            <div class="mt-1.5 flex justify-between text-[10px] font-semibold text-zinc-500">
+              <span>1,0</span>
+              <span>4,0 (Aprobación)</span>
+              <span>7,0</span>
+            </div>
+          </div>
+
+          <div class="mt-4 border-t border-[#27272a] pt-4">
+            <button
+              type="button"
+              onclick="copyExamResult()"
+              class="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#27272a] bg-[#18181d] px-4 py-3 text-sm font-bold text-zinc-100 hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-300 active:scale-[0.99] transition-all"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span>Copiar para WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulario Modo Rápido / Nota por Nota -->
+        <div class="rounded-3xl border border-[#27272a] bg-[#121216] p-4 sm:p-5 space-y-5">
+          <!-- Sub-toggle -->
+          <div class="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#27272a] bg-[#09090b] p-1">
+            <button
+              id="examSubBtn-rapido"
+              type="button"
+              onclick="switchExamMode('rapido')"
+              class="rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all"
+            >
+              Modo Rápido
+            </button>
+            <button
+              id="examSubBtn-notas"
+              type="button"
+              onclick="switchExamMode('notas')"
+              class="rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold transition-all"
+            >
+              Nota por Nota
+            </button>
+          </div>
+
+          <!-- SUB-PANEL A: MODO RÁPIDO -->
+          <div id="examPanel-rapido" class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="examQuickAvg" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  Promedio actual / presentación
+                </label>
+                <span id="examQuickPresWeight" class="text-[11px] font-bold text-blue-400">Vale 70%</span>
+              </div>
+              <input
+                id="examQuickAvg"
+                type="text"
+                inputmode="decimal"
+                value="5,2"
+                oninput="calculateExam()"
+                placeholder="Ej: 5,4 o 5.4"
+                class="mt-1.5 w-full rounded-2xl border border-[#27272a] bg-[#09090b] px-4 py-3 text-base font-bold text-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+              />
+            </div>
+
+            <div>
+              <label for="examQuickWeight" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                % que vale el examen final
+              </label>
+              <div class="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-center">
+                <div class="relative flex-1">
+                  <input
+                    id="examQuickWeight"
+                    type="text"
+                    inputmode="decimal"
+                    value="30"
+                    oninput="calculateExam()"
+                    placeholder="30"
+                    class="w-full rounded-2xl border border-[#27272a] bg-[#09090b] px-4 py-3 pr-10 text-base font-bold text-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                  />
+                  <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-500">%</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 sm:flex">
+                  <button type="button" onclick="setExamWeight(20)" class="rounded-xl border border-[#27272a] bg-[#18181d] px-4 py-3 text-xs font-bold text-zinc-200 hover:border-blue-500/50 hover:text-white transition-colors">20%</button>
+                  <button type="button" onclick="setExamWeight(30)" class="rounded-xl border border-[#27272a] bg-[#18181d] px-4 py-3 text-xs font-bold text-zinc-200 hover:border-blue-500/50 hover:text-white transition-colors">30%</button>
+                  <button type="button" onclick="setExamWeight(40)" class="rounded-xl border border-[#27272a] bg-[#18181d] px-4 py-3 text-xs font-bold text-zinc-200 hover:border-blue-500/50 hover:text-white transition-colors">40%</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL B: NOTA POR NOTA -->
+          <div id="examPanel-notas" class="hidden space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#27272a] bg-[#09090b] px-3.5 py-2.5">
+              <div class="text-xs text-zinc-400">
+                Acumulado: <strong id="notasAccWeight" class="text-white">70%</strong>
+                <span class="mx-1.5 text-zinc-600">·</span>
+                Prom. parcial: <strong id="notasPartialAvg" class="text-white">5,0</strong>
+              </div>
+              <span id="notasRemainingBadge" class="rounded-full bg-blue-500/20 px-2.5 py-0.5 text-[11px] font-bold text-blue-300">
+                Falta 30%
+              </span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-2 px-1 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+              <div class="col-span-5">Evaluación</div>
+              <div class="col-span-3 text-center">Nota</div>
+              <div class="col-span-3 text-center">Peso %</div>
+              <div class="col-span-1"></div>
+            </div>
+
+            <div id="notasListContainer" class="space-y-2">
+              <!-- Filas generadas por JS -->
+            </div>
+
+            <button
+              type="button"
+              onclick="addGradeRow()"
+              class="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed border-[#27272a] py-3 text-xs font-bold text-zinc-300 hover:border-blue-500/60 hover:bg-blue-500/10 hover:text-blue-300 transition-all"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Agregar evaluación</span>
+            </button>
+          </div>
+
+          <!-- Nota final deseada -->
+          <div class="border-t border-[#27272a] pt-4">
+            <label for="examTargetGrade" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              Nota final meta (escala 1,0 a 7,0)
+            </label>
+            <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
+              <input
+                id="examTargetGrade"
+                type="text"
+                inputmode="decimal"
+                value="4,0"
+                oninput="calculateExam()"
+                placeholder="4,0"
+                class="w-full sm:w-28 rounded-2xl border border-[#27272a] bg-[#09090b] px-4 py-3 text-base font-bold text-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+              />
+              <div class="grid grid-cols-3 gap-1.5 flex-1">
+                <button type="button" onclick="setExamTarget('4,0')" class="rounded-xl border border-[#27272a] bg-[#18181d] px-3 py-3 text-xs font-bold text-zinc-200 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">4,0 Pasar</button>
+                <button type="button" onclick="setExamTarget('5,0')" class="rounded-xl border border-[#27272a] bg-[#18181d] px-3 py-3 text-xs font-bold text-zinc-200 hover:border-blue-500/50 hover:text-white transition-colors">5,0</button>
+                <button type="button" onclick="setExamTarget('6,0')" class="rounded-xl border border-[#27272a] bg-[#18181d] px-3 py-3 text-xs font-bold text-zinc-200 hover:border-blue-500/50 hover:text-white transition-colors">6,0</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="mt-8 border-t border-[#27272a] pt-5 text-center text-xs text-zinc-500">
+      CuantoSaco · Hecho en Chile para estudiantes PAES y U
+    </footer>
+  </div>
+
+  <!-- ================= TOAST FLOTANTE ================= -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 translate-y-4 items-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-xs font-extrabold text-zinc-950 opacity-0 shadow-xl transition-all duration-300"
+  >
+    <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">¡Copiado para WhatsApp!</span>
+  </div>
+
+  <!-- ================= LÓGICA JAVASCRIPT COMPLETA ================= -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. CONFIGURACIÓN DE FACTORES, UNIVERSIDADES Y CATÁLOGO (112 CARRERAS)
+     * =========================================================================
+     */
+
+    const FACTORS = [
+      { id: 'nem',      label: 'NEM',                 short: 'NEM',      isTest: false },
+      { id: 'ranking',  label: 'Ranking',             short: 'Ranking',  isTest: false },
+      { id: 'cl',       label: 'Comp. Lectora',       short: 'Lectora',  isTest: true  },
+      { id: 'm1',       label: 'Matemática 1 (M1)',   short: 'M1',       isTest: true  },
+      { id: 'm2',       label: 'Matemática 2 (M2)',   short: 'M2',       isTest: true  },
+      { id: 'ciencias', label: 'Ciencias',            short: 'Ciencias', isTest: true  },
+      { id: 'historia', label: 'Historia y Cs. Soc.', short: 'Historia', isTest: true  }
+    ];
+
+    const AREA_CHIPS = [
+      { id: 'Todas',            label: 'Todas' },
+      { id: 'Favoritas',        label: '⭐ Favoritas' },
+      { id: 'Ingeniería',       label: 'Ingeniería' },
+      { id: 'Salud',            label: 'Salud' },
+      { id: 'Derecho',          label: 'Derecho' },
+      { id: 'Negocios',         label: 'Negocios' },
+      { id: 'Sociales y Psico', label: 'Sociales y Psico' },
+      { id: 'Arq. y Diseño',    label: 'Arq. y Diseño' }
+    ];
+
+    // Metadatos de las 22 universidades chilenas con color distintivo y alias de búsqueda
+    const UNIVERSITIES_META = {
+      PUC:    { sigla: 'PUC',    name: 'Pontificia U. Católica de Chile',       aliases: 'uc catolica pontificia san joaquin casa central santiago', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/35' },
+      UCH:    { sigla: 'UCH',    name: 'Universidad de Chile',                  aliases: 'uchile chile beauchef fen santiago',                        badge: 'bg-blue-500/15 text-blue-300 border-blue-500/35' },
+      USM:    { sigla: 'USM',    name: 'U. Técnica Federico Santa María',       aliases: 'utfsm santa maria federico valparaiso san joaquin vitacura',badge: 'bg-amber-500/15 text-amber-300 border-amber-500/35' },
+      USACH:  { sigla: 'USACH',  name: 'U. de Santiago de Chile',               aliases: 'santiago estacion central usach',                           badge: 'bg-orange-500/15 text-orange-300 border-orange-500/35' },
+      UdeC:   { sigla: 'UdeC',   name: 'Universidad de Concepción',             aliases: 'concepcion conce biobio udec',                              badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35' },
+      PUCV:   { sigla: 'PUCV',   name: 'Pontificia U. Católica de Valparaíso',  aliases: 'catolica valparaiso vina pucv',                             badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35' },
+      UANDES: { sigla: 'UANDES', name: 'Universidad de los Andes',              aliases: 'los andes las condes uandes',                               badge: 'bg-rose-500/15 text-rose-300 border-rose-500/35' },
+      UAI:    { sigla: 'UAI',    name: 'Universidad Adolfo Ibáñez',             aliases: 'adolfo ibanez penalolen vina uai',                          badge: 'bg-teal-500/15 text-teal-300 border-teal-500/35' },
+      UDP:    { sigla: 'UDP',    name: 'Universidad Diego Portales',            aliases: 'diego portales santiago udp',                               badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' },
+      UDD:    { sigla: 'UDD',    name: 'Universidad del Desarrollo',            aliases: 'del desarrollo santiago concepcion udd',                    badge: 'bg-blue-400/15 text-blue-200 border-blue-400/35' },
+      UNAB:   { sigla: 'UNAB',   name: 'Universidad Andrés Bello',              aliases: 'andres bello santiago vina concepcion unab',                badge: 'bg-red-500/15 text-red-300 border-red-500/35' },
+      UV:     { sigla: 'UV',     name: 'Universidad de Valparaíso',             aliases: 'valparaiso casa central uv',                                badge: 'bg-sky-400/15 text-sky-200 border-sky-400/35' },
+      UACh:   { sigla: 'UACh',   name: 'Universidad Austral de Chile',          aliases: 'austral valdivia uach',                                     badge: 'bg-green-500/15 text-green-300 border-green-500/35' },
+      UTalca: { sigla: 'UTalca', name: 'Universidad de Talca',                  aliases: 'talca maule utalca',                                        badge: 'bg-rose-400/15 text-rose-200 border-rose-400/35' },
+      UCN:    { sigla: 'UCN',    name: 'Universidad Católica del Norte',        aliases: 'catolica del norte antofagasta coquimbo ucn',               badge: 'bg-amber-400/15 text-amber-200 border-amber-400/35' },
+      UFRO:   { sigla: 'UFRO',   name: 'Universidad de La Frontera',            aliases: 'la frontera temuco araucania ufro',                         badge: 'bg-lime-500/15 text-lime-300 border-lime-500/35' },
+      UMayor: { sigla: 'UMayor', name: 'Universidad Mayor',                     aliases: 'mayor santiago temuco umayor',                              badge: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/35' },
+      USS:    { sigla: 'USS',    name: 'Universidad San Sebastián',             aliases: 'san sebastian santiago concepcion uss',                     badge: 'bg-violet-500/15 text-violet-300 border-violet-500/35' },
+      UFT:    { sigla: 'UFT',    name: 'Universidad Finis Terrae',              aliases: 'finis terrae providencia uft',                              badge: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/35' },
+      UTEM:   { sigla: 'UTEM',   name: 'U. Tecnológica Metropolitana',          aliases: 'tecnologica metropolitana santiago macul utem',             badge: 'bg-teal-400/15 text-teal-200 border-teal-400/35' },
+      UBB:    { sigla: 'UBB',    name: 'Universidad del Bío-Bío',               aliases: 'bio bio biobio concepcion chillan ubb',                     badge: 'bg-indigo-400/15 text-indigo-200 border-indigo-400/35' },
+      UA:     { sigla: 'UA',     name: 'Universidad de Antofagasta',            aliases: 'antofagasta norte ua',                                      badge: 'bg-orange-400/15 text-orange-200 border-orange-400/35' }
+    };
+
+    /**
+     * Helper compacto para definir carreras asegurando suma exacta de 100%.
+     * Orden de pesos: [nem, ranking, cl, m1, m2, electivaPct]
+     */
+    function mkCareer(id, uni, name, sede, area, [nem, ranking, cl, m1, m2, elec], electiva, corte) {
+      const weights = {
+        nem,
+        ranking,
+        cl,
+        m1,
+        m2,
+        ciencias: electiva === 'historia' ? 0 : elec,
+        historia: electiva === 'historia' ? elec : 0
+      };
+      return { id, uni, name, sede, area, weights, electiva, corte, isCustom: false };
+    }
+
+    // Catálogo completo: 112 carreras en 22 universidades (todas suman exactamente 100%)
+    const BASE_CATALOG = [
+      // 1. PUC (12)
+      mkCareer('puc-med',      'PUC', 'Medicina',                                'Santiago', 'Salud',            [20,20,15,20,0,25],  'ciencias', 950.4),
+      mkCareer('puc-ing',      'PUC', 'Ingeniería Plan Común',                   'Santiago', 'Ingeniería',       [20,20,10,25,10,15], 'ciencias', 886.9),
+      mkCareer('puc-com',      'PUC', 'Ingeniería Comercial',                    'Santiago', 'Negocios',         [20,20,15,30,5,10],  'ambas',    875.5),
+      mkCareer('puc-der',      'PUC', 'Derecho',                                 'Santiago', 'Derecho',          [20,20,25,15,0,20],  'historia', 848.5),
+      mkCareer('puc-psi',      'PUC', 'Psicología',                              'Santiago', 'Sociales y Psico', [20,20,20,25,0,15],  'ambas',    845.0),
+      mkCareer('puc-odo',      'PUC', 'Odontología',                             'Santiago', 'Salud',            [20,20,15,20,0,25],  'ciencias', 858.0),
+      mkCareer('puc-arq',      'PUC', 'Arquitectura',                            'Santiago', 'Arq. y Diseño',    [20,20,20,25,0,15],  'ambas',    815.0),
+      mkCareer('puc-enf',      'PUC', 'Enfermería',                              'Santiago', 'Salud',            [20,20,15,20,0,25],  'ciencias', 812.0),
+      mkCareer('puc-col',      'PUC', 'College Ciencias Naturales y Matemáticas','Santiago', 'Ingeniería',       [20,20,15,30,0,15],  'ciencias', 815.0),
+      mkCareer('puc-per',      'PUC', 'Periodismo',                              'Santiago', 'Sociales y Psico', [20,20,30,15,0,15],  'ambas',    790.0),
+      mkCareer('puc-qyf',      'PUC', 'Química y Farmacia',                      'Santiago', 'Salud',            [20,20,15,25,0,20],  'ciencias', 822.0),
+      mkCareer('puc-kin',      'PUC', 'Kinesiología',                            'Santiago', 'Salud',            [20,20,15,20,0,25],  'ciencias', 792.0),
+
+      // 2. UCH (12)
+      mkCareer('uch-med',      'UCH', 'Medicina',                                'Santiago', 'Salud',            [10,20,15,25,0,30],  'ciencias', 932.5),
+      mkCareer('uch-ing',      'UCH', 'Ingeniería y Ciencias Plan Común (Beauchef)', 'Santiago', 'Ingeniería',   [10,25,10,20,20,15], 'ciencias', 856.0),
+      mkCareer('uch-com',      'UCH', 'Ingeniería Comercial',                    'Santiago', 'Negocios',         [10,20,15,35,10,10], 'ambas',    828.0),
+      mkCareer('uch-der',      'UCH', 'Derecho',                                 'Santiago', 'Derecho',          [10,25,30,15,0,20],  'historia', 832.0),
+      mkCareer('uch-psi',      'UCH', 'Psicología',                              'Santiago', 'Sociales y Psico', [10,25,30,15,0,20],  'ambas',    825.0),
+      mkCareer('uch-odo',      'UCH', 'Odontología',                             'Santiago', 'Salud',            [10,20,20,20,0,30],  'ciencias', 838.0),
+      mkCareer('uch-qyf',      'UCH', 'Química y Farmacia',                      'Santiago', 'Salud',            [10,25,15,20,10,20], 'ciencias', 805.0),
+      mkCareer('uch-enf',      'UCH', 'Enfermería',                              'Santiago', 'Salud',            [10,25,20,20,0,25],  'ciencias', 795.0),
+      mkCareer('uch-arq',      'UCH', 'Arquitectura',                            'Santiago', 'Arq. y Diseño',    [10,25,25,25,0,15],  'ambas',    785.0),
+      mkCareer('uch-kin',      'UCH', 'Kinesiología',                            'Santiago', 'Salud',            [10,25,20,20,0,25],  'ciencias', 775.0),
+      mkCareer('uch-per',      'UCH', 'Periodismo',                              'Santiago', 'Sociales y Psico', [10,25,35,10,0,20],  'historia', 765.0),
+      mkCareer('uch-vet',      'UCH', 'Medicina Veterinaria',                    'Santiago', 'Salud',            [10,25,20,20,0,25],  'ciencias', 798.0),
+
+      // 3. USM (7)
+      mkCareer('usm-ind',      'USM', 'Ingeniería Civil Industrial',             'San Joaquín', 'Ingeniería',    [15,20,15,30,10,10], 'ambas',    775.0),
+      mkCareer('usm-inf',      'USM', 'Ingeniería Civil Informática',            'San Joaquín', 'Ingeniería',    [15,20,15,30,10,10], 'ambas',    785.0),
+      mkCareer('usm-pc',       'USM', 'Ingeniería Civil Plan Común',             'Valparaíso / SJ', 'Ingeniería',[15,20,15,30,10,10], 'ambas',    745.0),
+      mkCareer('usm-min',      'USM', 'Ingeniería Civil en Minas',               'San Joaquín', 'Ingeniería',    [15,20,15,30,10,10], 'ambas',    740.0),
+      mkCareer('usm-mec',      'USM', 'Ingeniería Civil Mecánica',               'Valparaíso / SJ', 'Ingeniería',[15,20,15,30,10,10], 'ambas',    735.0),
+      mkCareer('usm-com',      'USM', 'Ingeniería Comercial',                    'Vitacura', 'Negocios',         [15,20,15,35,5,10],  'ambas',    740.0),
+      mkCareer('usm-arq',      'USM', 'Arquitectura',                            'Valparaíso', 'Arq. y Diseño',  [15,20,20,30,0,15],  'ambas',    715.0),
+
+      // 4. USACH (9)
+      mkCareer('usach-med',    'USACH', 'Medicina',                              'Santiago', 'Salud',            [20,30,15,15,0,20],  'ciencias', 926.0),
+      mkCareer('usach-ind',    'USACH', 'Ingeniería Civil Industrial',           'Santiago', 'Ingeniería',       [15,35,10,20,10,10], 'ciencias', 790.0),
+      mkCareer('usach-inf',    'USACH', 'Ingeniería Civil en Informática',       'Santiago', 'Ingeniería',       [15,35,10,20,10,10], 'ciencias', 785.0),
+      mkCareer('usach-min',    'USACH', 'Ingeniería Civil en Minas',             'Santiago', 'Ingeniería',       [15,35,10,20,10,10], 'ciencias', 765.0),
+      mkCareer('usach-com',    'USACH', 'Ingeniería Comercial',                  'Santiago', 'Negocios',         [15,35,15,25,0,10],  'ambas',    775.0),
+      mkCareer('usach-psi',    'USACH', 'Psicología',                            'Santiago', 'Sociales y Psico', [15,35,20,15,0,15],  'ambas',    795.0),
+      mkCareer('usach-der',    'USACH', 'Derecho',                               'Santiago', 'Derecho',          [15,35,25,10,0,15],  'historia', 770.0),
+      mkCareer('usach-qyf',    'USACH', 'Química y Farmacia',                    'Santiago', 'Salud',            [15,35,10,20,0,20],  'ciencias', 785.0),
+      mkCareer('usach-arq',    'USACH', 'Arquitectura',                          'Santiago', 'Arq. y Diseño',    [15,35,20,20,0,10],  'ambas',    760.0),
+
+      // 5. UdeC (7)
+      mkCareer('udec-med',     'UdeC', 'Medicina',                               'Concepción', 'Salud',            [15,25,15,20,0,25],  'ciencias', 918.0),
+      mkCareer('udec-odo',     'UdeC', 'Odontología',                            'Concepción', 'Salud',            [15,25,15,20,0,25],  'ciencias', 810.0),
+      mkCareer('udec-qyf',     'UdeC', 'Química y Farmacia',                     'Concepción', 'Salud',            [15,25,15,20,0,25],  'ciencias', 770.0),
+      mkCareer('udec-psi',     'UdeC', 'Psicología',                             'Concepción', 'Sociales y Psico', [15,25,20,20,0,20],  'ambas',    765.0),
+      mkCareer('udec-der',     'UdeC', 'Derecho',                                'Concepción', 'Derecho',          [15,25,25,15,0,20],  'historia', 760.0),
+      mkCareer('udec-inf',     'UdeC', 'Ingeniería Civil Informática',           'Concepción', 'Ingeniería',       [15,25,10,25,15,10], 'ciencias', 750.0),
+      mkCareer('udec-ind',     'UdeC', 'Ingeniería Civil Industrial',            'Concepción', 'Ingeniería',       [15,25,10,25,15,10], 'ciencias', 745.0),
+
+      // 6. PUCV (5)
+      mkCareer('pucv-ind',     'PUCV', 'Ingeniería Civil Industrial',            'Valparaíso', 'Ingeniería',       [15,25,10,30,10,10], 'ambas',    735.0),
+      mkCareer('pucv-psi',     'PUCV', 'Psicología',                             'Viña del Mar', 'Sociales y Psico',[15,25,25,15,0,20],  'ambas',    755.0),
+      mkCareer('pucv-der',     'PUCV', 'Derecho',                                'Valparaíso', 'Derecho',          [15,25,25,15,0,20],  'historia', 745.0),
+      mkCareer('pucv-com',     'PUCV', 'Ingeniería Comercial',                   'Viña del Mar', 'Negocios',       [15,25,15,35,0,10],  'ambas',    725.0),
+      mkCareer('pucv-kin',     'PUCV', 'Kinesiología',                           'Valparaíso', 'Salud',            [15,25,15,20,0,25],  'ciencias', 700.0),
+
+      // 7. UANDES (6)
+      mkCareer('uandes-med',   'UANDES', 'Medicina',                             'Santiago', 'Salud',            [15,15,15,25,0,30],  'ciencias', 928.0),
+      mkCareer('uandes-odo',   'UANDES', 'Odontología',                          'Santiago', 'Salud',            [15,15,15,25,0,30],  'ciencias', 805.0),
+      mkCareer('uandes-com',   'UANDES', 'Ingeniería Comercial',                 'Santiago', 'Negocios',         [15,15,20,40,0,10],  'ambas',    795.0),
+      mkCareer('uandes-der',   'UANDES', 'Derecho',                              'Santiago', 'Derecho',          [15,15,30,20,0,20],  'ambas',    785.0),
+      mkCareer('uandes-ing',   'UANDES', 'Ingeniería Civil (Plan Común)',        'Santiago', 'Ingeniería',       [15,15,15,35,10,10], 'ciencias', 770.0),
+      mkCareer('uandes-enf',   'UANDES', 'Enfermería',                           'Santiago', 'Salud',            [15,15,20,25,0,25],  'ciencias', 740.0),
+
+      // 8. UAI (4)
+      mkCareer('uai-com',      'UAI', 'Ingeniería Comercial',                    'Santiago', 'Negocios',         [15,15,20,40,0,10],  'ambas',    745.0),
+      mkCareer('uai-ing',      'UAI', 'Ingeniería Civil (Plan Común)',           'Santiago', 'Ingeniería',       [15,15,15,35,10,10], 'ambas',    720.0),
+      mkCareer('uai-psi',      'UAI', 'Psicología',                              'Santiago', 'Sociales y Psico', [15,15,30,25,0,15],  'ambas',    720.0),
+      mkCareer('uai-der',      'UAI', 'Derecho',                                 'Santiago', 'Derecho',          [15,15,30,20,0,20],  'ambas',    715.0),
+
+      // 9. UDP (6)
+      mkCareer('udp-med',      'UDP', 'Medicina',                                'Santiago', 'Salud',            [15,20,15,25,0,25],  'ciencias', 898.0),
+      mkCareer('udp-odo',      'UDP', 'Odontología',                             'Santiago', 'Salud',            [15,20,15,25,0,25],  'ciencias', 755.0),
+      mkCareer('udp-psi',      'UDP', 'Psicología',                              'Santiago', 'Sociales y Psico', [15,20,30,20,0,15],  'ambas',    745.0),
+      mkCareer('udp-der',      'UDP', 'Derecho',                                 'Santiago', 'Derecho',          [15,20,30,15,0,20],  'historia', 735.0),
+      mkCareer('udp-com',      'UDP', 'Ingeniería Comercial',                    'Santiago', 'Negocios',         [15,20,20,35,0,10],  'ambas',    705.0),
+      mkCareer('udp-ind',      'UDP', 'Ingeniería Civil Industrial',             'Santiago', 'Ingeniería',       [15,20,15,30,10,10], 'ciencias', 700.0),
+
+      // 10. UDD (5)
+      mkCareer('udd-med',      'UDD', 'Medicina',                                'Santiago', 'Salud',            [15,20,15,25,0,25],  'ciencias', 912.0),
+      mkCareer('udd-com',      'UDD', 'Ingeniería Comercial',                    'Santiago', 'Negocios',         [15,20,20,35,0,10],  'ambas',    735.0),
+      mkCareer('udd-psi',      'UDD', 'Psicología',                              'Santiago', 'Sociales y Psico', [15,20,25,25,0,15],  'ambas',    715.0),
+      mkCareer('udd-arq',      'UDD', 'Arquitectura',                            'Santiago', 'Arq. y Diseño',    [15,20,25,25,0,15],  'ambas',    710.0),
+      mkCareer('udd-ind',      'UDD', 'Ingeniería Civil Industrial',             'Santiago', 'Ingeniería',       [15,20,15,30,10,10], 'ciencias', 705.0),
+
+      // 11. UNAB (6)
+      mkCareer('unab-med',     'UNAB', 'Medicina',                               'Santiago', 'Salud',            [15,20,15,25,0,25],  'ciencias', 885.0),
+      mkCareer('unab-vet',     'UNAB', 'Medicina Veterinaria',                   'Santiago', 'Salud',            [15,20,20,20,0,25],  'ciencias', 655.0),
+      mkCareer('unab-enf',     'UNAB', 'Enfermería',                             'Santiago', 'Salud',            [15,20,20,20,0,25],  'ciencias', 645.0),
+      mkCareer('unab-psi',     'UNAB', 'Psicología',                             'Santiago', 'Sociales y Psico', [15,20,30,20,0,15],  'ambas',    635.0),
+      mkCareer('unab-ind',     'UNAB', 'Ingeniería Civil Industrial',            'Santiago', 'Ingeniería',       [15,20,15,35,5,10],  'ambas',    635.0),
+      mkCareer('unab-der',     'UNAB', 'Derecho',                                'Santiago', 'Derecho',          [15,20,30,15,0,20],  'ambas',    630.0),
+
+      // 12. UV (4)
+      mkCareer('uv-med',       'UV', 'Medicina',                                 'Casa Central', 'Salud',        [15,25,15,20,0,25],  'ciencias', 915.0),
+      mkCareer('uv-psi',       'UV', 'Psicología',                               'Valparaíso', 'Sociales y Psico',[15,25,25,15,0,20], 'ambas',    735.0),
+      mkCareer('uv-der',       'UV', 'Derecho',                                  'Valparaíso', 'Derecho',        [15,25,25,15,0,20],  'historia', 725.0),
+      mkCareer('uv-ind',       'UV', 'Ingeniería Civil Industrial',              'Valparaíso', 'Ingeniería',     [15,25,15,25,10,10], 'ciencias', 685.0),
+
+      // 13. UACh (4)
+      mkCareer('uach-med',     'UACh', 'Medicina',                               'Valdivia', 'Salud',            [15,25,15,20,0,25],  'ciencias', 905.0),
+      mkCareer('uach-vet',     'UACh', 'Medicina Veterinaria',                   'Valdivia', 'Salud',            [15,25,15,20,0,25],  'ciencias', 735.0),
+      mkCareer('uach-der',     'UACh', 'Derecho',                                'Valdivia', 'Derecho',          [15,25,25,15,0,20],  'historia', 685.0),
+      mkCareer('uach-ind',     'UACh', 'Ingeniería Civil Industrial',            'Valdivia', 'Ingeniería',       [15,25,15,25,10,10], 'ciencias', 665.0),
+
+      // 14. UTalca (3)
+      mkCareer('utalca-med',   'UTalca', 'Medicina',                             'Talca', 'Salud',               [15,25,15,20,0,25],  'ciencias', 908.0),
+      mkCareer('utalca-odo',   'UTalca', 'Odontología',                          'Talca', 'Salud',               [15,25,15,20,0,25],  'ciencias', 775.0),
+      mkCareer('utalca-com',   'UTalca', 'Ingeniería Comercial',                 'Talca', 'Negocios',            [15,25,15,35,0,10],  'ambas',    660.0),
+
+      // 15. UCN (3)
+      mkCareer('ucn-med',      'UCN', 'Medicina',                                'Coquimbo', 'Salud',            [15,25,15,20,0,25],  'ciencias', 898.0),
+      mkCareer('ucn-min',      'UCN', 'Ingeniería Civil en Minas',               'Antofagasta', 'Ingeniería',    [15,25,10,25,15,10], 'ciencias', 695.0),
+      mkCareer('ucn-ind',      'UCN', 'Ingeniería Civil Industrial',             'Antofagasta', 'Ingeniería',    [15,25,10,25,15,10], 'ciencias', 670.0),
+
+      // 16. UFRO (2)
+      mkCareer('ufro-med',     'UFRO', 'Medicina',                               'Temuco', 'Salud',              [15,25,15,20,0,25],  'ciencias', 912.0),
+      mkCareer('ufro-ind',     'UFRO', 'Ingeniería Civil Industrial',            'Temuco', 'Ingeniería',         [15,25,15,25,10,10], 'ciencias', 675.0),
+
+      // 17. UMayor (4)
+      mkCareer('umayor-med',   'UMayor', 'Medicina',                             'Santiago', 'Salud',            [15,20,15,25,0,25],  'ciencias', 892.0),
+      mkCareer('umayor-odo',   'UMayor', 'Odontología',                          'Santiago', 'Salud',            [15,20,15,25,0,25],  'ciencias', 710.0),
+      mkCareer('umayor-vet',   'UMayor', 'Medicina Veterinaria',                 'Santiago', 'Salud',            [15,20,20,20,0,25],  'ciencias', 660.0),
+      mkCareer('umayor-psi',   'UMayor', 'Psicología',                           'Santiago', 'Sociales y Psico', [15,20,30,20,0,15],  'ambas',    645.0),
+
+      // 18. USS (3)
+      mkCareer('uss-med',      'USS', 'Medicina',                                'Santiago', 'Salud',            [15,20,15,25,0,25],  'ciencias', 888.0),
+      mkCareer('uss-enf',      'USS', 'Enfermería',                              'Santiago', 'Salud',            [15,20,20,20,0,25],  'ciencias', 640.0),
+      mkCareer('uss-psi',      'USS', 'Psicología',                              'Santiago', 'Sociales y Psico', [15,20,30,20,0,15],  'ambas',    635.0),
+
+      // 19. UFT (2)
+      mkCareer('uft-med',      'UFT', 'Medicina',                                'Santiago', 'Salud',            [15,20,15,25,0,25],  'ciencias', 895.0),
+      mkCareer('uft-der',      'UFT', 'Derecho',                                 'Santiago', 'Derecho',          [15,20,30,15,0,20],  'ambas',    665.0),
+
+      // 20. UTEM (3)
+      mkCareer('utem-comp',    'UTEM', 'Ingeniería Civil en Computación',        'Santiago', 'Ingeniería',       [15,30,15,25,5,10],  'ambas',    685.0),
+      mkCareer('utem-arq',     'UTEM', 'Arquitectura',                           'Santiago', 'Arq. y Diseño',    [15,30,20,25,0,10],  'ambas',    670.0),
+      mkCareer('utem-ind',     'UTEM', 'Ingeniería Civil Industrial',            'Santiago', 'Ingeniería',       [15,30,15,25,5,10],  'ambas',    660.0),
+
+      // 21. UBB (3)
+      mkCareer('ubb-arq',      'UBB', 'Arquitectura',                            'Concepción', 'Arq. y Diseño',  [15,25,20,25,0,15],  'ambas',    695.0),
+      mkCareer('ubb-psi',      'UBB', 'Psicología',                              'Chillán', 'Sociales y Psico',  [15,25,25,15,0,20],  'ambas',    690.0),
+      mkCareer('ubb-ind',      'UBB', 'Ingeniería Civil Industrial',             'Concepción', 'Ingeniería',     [15,25,15,25,10,10], 'ciencias', 675.0),
+
+      // 22. UA (2)
+      mkCareer('ua-med',       'UA', 'Medicina',                                 'Antofagasta', 'Salud',         [15,25,15,20,0,25],  'ciencias', 890.0),
+      mkCareer('ua-min',       'UA', 'Ingeniería Civil en Minas',                'Antofagasta', 'Ingeniería',    [15,25,15,25,10,10], 'ciencias', 660.0)
+    ];
+
+    /**
+     * =========================================================================
+     * 2. PERSISTENCIA EN LOCALSTORAGE (SAFE TRY/CATCH)
+     * =========================================================================
+     */
+
+    const STORAGE_KEYS = {
+      SCORES:   'cuantosaco_v3_scores',
+      FAVS:     'cuantosaco_v3_favorites',
+      CUSTOMS:  'cuantosaco_v3_custom_careers',
+      CUTOFFS:  'cuantosaco_v3_cutoff_overrides',
+      SELECTED: 'cuantosaco_v3_selected_id'
+    };
+
+    const DEFAULT_SCORES = {
+      nem: 820,
+      ranking: 850,
+      cl: 790,
+      m1: 870,
+      m2: 710,
+      ciencias: 780,
+      historia: 750
+    };
+
+    function storageLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function storageSave(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Silencioso en modos con almacenamiento restringido
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. ESTADO GLOBAL DE LA APP
+     * =========================================================================
+     */
+
+    const appState = {
+      currentTab: 'ponderado',
+      searchQuery: '',
+      areaFilter: 'Todas',
+      uniFilter: 'ALL',
+      resultsOpen: true,
+      customBuilderOpen: false,
+
+      favorites: storageLoad(STORAGE_KEYS.FAVS, ['puc-ing', 'uch-ing']),
+      customCareers: storageLoad(STORAGE_KEYS.CUSTOMS, []),
+      cutoffOverrides: storageLoad(STORAGE_KEYS.CUTOFFS, {}),
+      scores: { ...DEFAULT_SCORES, ...storageLoad(STORAGE_KEYS.SCORES, {}) },
+
+      selectedCareerId: storageLoad(STORAGE_KEYS.SELECTED, 'puc-ing'),
+      tempCustomCareer: null, // Carrera personalizada usada sin guardar
+      electiveChoice: 'ciencias',
+      editWeights: false,
+      weightsModified: false,
+      showZeroRows: false,
+      weights: { nem: 20, ranking: 20, cl: 10, m1: 25, m2: 10, ciencias: 15, historia: 0 },
+
+      lastPondResult: 0,
+      lastPondSum: 100
+    };
+
+    const metaState = {
+      careerLabel: 'PUC · Ingeniería Plan Común',
+      cutoffRef: 886.9,
+      unknown: 'm1',
+      scores: { ...appState.scores },
+      weights: { ...appState.weights },
+      lastNeeded: null,
+      lastValid: true
+    };
+
+    const examState = {
+      mode: 'rapido',
+      rows: [
+        { id: 1, name: 'Certamen 1', grade: '5,0', weight: '25' },
+        { id: 2, name: 'Certamen 2', grade: '4,7', weight: '25' },
+        { id: 3, name: 'Controles',  grade: '5,5', weight: '20' }
+      ],
+      nextRowId: 4,
+      lastSummaryText: ''
+    };
+
+    let toastTimer = null;
+
+    /**
+     * =========================================================================
+     * 4. UTILIDADES
+     * =========================================================================
+     */
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function parseNum(value) {
+      if (value === null || value === undefined) return NaN;
+      const cleaned = String(value).trim().replace(',', '.');
+      if (cleaned === '') return NaN;
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    function cleanFloat(n) {
+      return Math.round(n * 1e6) / 1e6;
+    }
+
+    function fmtCL(num, decimals = 1) {
+      return Number(num).toFixed(decimals).replace('.', ',');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Devuelve todo el catálogo (base + carreras personalizadas guardadas)
+    function getFullCatalog() {
+      return [...appState.customCareers, ...BASE_CATALOG];
+    }
+
+    // Devuelve la carrera actualmente seleccionada
+    function getSelectedCareer() {
+      if (appState.tempCustomCareer && appState.selectedCareerId === appState.tempCustomCareer.id) {
+        return appState.tempCustomCareer;
+      }
+      const all = getFullCatalog();
+      return all.find((c) => c.id === appState.selectedCareerId) || BASE_CATALOG[1];
+    }
+
+    // Devuelve el corte efectivo (con override si el usuario lo editó)
+    function getEffectiveCutoff(career) {
+      if (!career) return null;
+      if (Object.prototype.hasOwnProperty.call(appState.cutoffOverrides, career.id)) {
+        return appState.cutoffOverrides[career.id];
+      }
+      return career.corte;
+    }
+
+    // Devuelve metadatos de color/nombre de universidad
+    function getUniMeta(uniSigla) {
+      return UNIVERSITIES_META[uniSigla] || {
+        sigla: uniSigla || 'PER',
+        name: uniSigla || 'Personalizada',
+        aliases: '',
+        badge: 'bg-blue-500/15 text-blue-300 border-blue-500/35'
+      };
+    }
+
+    // Etiquetas de requisitos automáticas según ponderaciones y electiva
+    function getCareerTags(career) {
+      const tags = [];
+      if ((career.weights.m2 || 0) > 0) {
+        tags.push({ text: 'M2 Obligatoria', cls: 'border-amber-500/35 bg-amber-500/12 text-amber-300' });
+      }
+      if ((career.weights.ranking || 0) >= 25) {
+        tags.push({ text: `Alto Ranking (${career.weights.ranking}%)`, cls: 'border-emerald-500/35 bg-emerald-500/12 text-emerald-300' });
+      }
+      if (career.electiva === 'ambas') {
+        tags.push({ text: 'Ciencias o Historia', cls: 'border-blue-500/35 bg-blue-500/12 text-blue-300' });
+      } else if (career.electiva === 'ciencias') {
+        tags.push({ text: 'Requiere Ciencias', cls: 'border-zinc-700 bg-zinc-800/80 text-zinc-200' });
+      } else if (career.electiva === 'historia') {
+        tags.push({ text: 'Requiere Historia', cls: 'border-zinc-700 bg-zinc-800/80 text-zinc-200' });
+      }
+      return tags;
+    }
+
+    // Copiar al portapapeles compatible con iFrames
+    function copyToClipboard(text, toastMsg = '¡Copiado para WhatsApp!') {
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.top = '-9999px';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        tempArea.setSelectionRange(0, tempArea.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToast(ok ? toastMsg : 'No se pudo copiar automáticamente');
+      } catch (err) {
+        showToast('Error al copiar');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    /**
+     * =========================================================================
+     * 5. NAVEGACIÓN DE 3 PESTAÑAS
+     * =========================================================================
+     */
+
+    function switchTab(tabName) {
+      appState.currentTab = tabName;
+      ['ponderado', 'meta', 'examen'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        const isActive = t === tabName;
+        if (panel) panel.classList.toggle('hidden', !isActive);
+        if (btn) {
+          btn.className = isActive
+            ? 'flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-xl px-2 py-2.5 text-[11px] sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all duration-200'
+            : 'flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-xl px-2 py-2.5 text-[11px] sm:text-sm font-semibold text-zinc-400 hover:bg-white/5 hover:text-zinc-200 transition-all duration-200';
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 6. BUSCADOR INTELIGENTE, FILTROS, FAVORITAS Y MODO PERSONALIZADO
+     * =========================================================================
+     */
+
+    function renderAreaChips() {
+      const container = document.getElementById('areaChipsContainer');
+      if (!container) return;
+
+      const favCount = appState.favorites.length;
+
+      container.innerHTML = AREA_CHIPS.map((chip) => {
+        const isActive = appState.areaFilter === chip.id;
+        const suffix = chip.id === 'Favoritas' && favCount > 0 ? ` (${favCount})` : '';
+        const cls = isActive
+          ? 'shrink-0 rounded-full border border-blue-500 bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all'
+          : 'shrink-0 rounded-full border border-[#27272a] bg-[#18181d] px-3.5 py-1.5 text-xs font-semibold text-zinc-300 hover:border-zinc-600 hover:text-white transition-all';
+        return `<button type="button" onclick="setAreaFilter('${chip.id}')" class="${cls}">${chip.label}${suffix}</button>`;
+      }).join('');
+    }
+
+    function populateUniFilterDropdown() {
+      const select = document.getElementById('uniFilterSelect');
+      if (!select) return;
+
+      const all = getFullCatalog();
+      const customCount = appState.customCareers.length;
+
+      let options = `<option value="ALL">Todas las universidades (22 Ues · ${all.length} carreras)</option>`;
+      if (customCount > 0) {
+        options += `<option value="CUSTOM" ${appState.uniFilter === 'CUSTOM' ? 'selected' : ''}>⭐ Mis carreras creadas (${customCount})</option>`;
+      }
+
+      Object.keys(UNIVERSITIES_META).forEach((sigla) => {
+        const meta = UNIVERSITIES_META[sigla];
+        const count = BASE_CATALOG.filter((c) => c.uni === sigla).length;
+        options += `<option value="${sigla}" ${appState.uniFilter === sigla ? 'selected' : ''}>${meta.sigla} · ${meta.name} (${count})</option>`;
+      });
+
+      select.innerHTML = options;
+      select.value = appState.uniFilter;
+    }
+
+    function setAreaFilter(areaId) {
+      appState.areaFilter = areaId;
+      appState.resultsOpen = true;
+      renderAreaChips();
+      renderResultsList();
+    }
+
+    function onUniFilterChange(val) {
+      appState.uniFilter = val;
+      appState.resultsOpen = true;
+      renderResultsList();
+    }
+
+    function onSearchInput(val) {
+      appState.searchQuery = val;
+      appState.resultsOpen = true;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !val.trim());
+        clearBtn.classList.toggle('flex', Boolean(val.trim()));
+      }
+      renderResultsList();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('careerSearchInput');
+      if (input) input.value = '';
+      onSearchInput('');
+    }
+
+    function resetAllFilters() {
+      appState.searchQuery = '';
+      appState.areaFilter = 'Todas';
+      appState.uniFilter = 'ALL';
+      const input = document.getElementById('careerSearchInput');
+      const uniSelect = document.getElementById('uniFilterSelect');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (input) input.value = '';
+      if (uniSelect) uniSelect.value = 'ALL';
+      if (clearBtn) {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+      renderAreaChips();
+      renderResultsList();
+    }
+
+    function openResultsList() {
+      if (!appState.resultsOpen) {
+        appState.resultsOpen = true;
+        updateResultsCollapseUI();
+      }
+    }
+
+    function toggleResultsList() {
+      appState.resultsOpen = !appState.resultsOpen;
+      updateResultsCollapseUI();
+    }
+
+    function updateResultsCollapseUI() {
+      const wrapper = document.getElementById('resultsListWrapper');
+      const label = document.getElementById('toggleListBtnLabel');
+      const chevron = document.getElementById('toggleListChevron');
+      if (wrapper) wrapper.classList.toggle('hidden', !appState.resultsOpen);
+      if (label) label.textContent = appState.resultsOpen ? 'Ocultar lista' : 'Ver catálogo';
+      if (chevron) chevron.classList.toggle('rotate-180', appState.resultsOpen);
+    }
+
+    function getFilteredCareers() {
+      const all = getFullCatalog();
+      const q = normalizeText(appState.searchQuery.trim());
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+      return all.filter((c) => {
+        // Filtro por área / favoritas
+        if (appState.areaFilter === 'Favoritas') {
+          if (!appState.favorites.includes(c.id)) return false;
+        } else if (appState.areaFilter !== 'Todas') {
+          if (c.area !== appState.areaFilter) return false;
+        }
+
+        // Filtro por universidad
+        if (appState.uniFilter === 'CUSTOM') {
+          if (!c.isCustom) return false;
+        } else if (appState.uniFilter !== 'ALL') {
+          if (c.uni !== appState.uniFilter) return false;
+        }
+
+        // Búsqueda inteligente por texto (ignora tildes y mayúsculas)
+        if (terms.length > 0) {
+          const uMeta = getUniMeta(c.uni);
+          const haystack = normalizeText(
+            `${c.name} ${c.uni} ${uMeta.name} ${uMeta.aliases} ${c.sede || ''} ${c.area} ${c.electiva} ${(c.weights.m2 || 0) > 0 ? 'm2' : ''}`
+          );
+          if (!terms.every((t) => haystack.includes(t))) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function renderResultsList() {
+      updateResultsCollapseUI();
+      const container = document.getElementById('resultsListContainer');
+      const countText = document.getElementById('resultsCountText');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      if (!container) return;
+
+      const filtered = getFilteredCareers();
+      const hasActiveFilters = Boolean(appState.searchQuery.trim()) || appState.areaFilter !== 'Todas' || appState.uniFilter !== 'ALL';
+
+      if (resetBtn) resetBtn.classList.toggle('hidden', !hasActiveFilters);
+      if (countText) {
+        countText.textContent = filtered.length === 1
+          ? '1 carrera encontrada'
+          : `${filtered.length} carreras encontradas`;
+      }
+
+      if (filtered.length === 0) {
+        const emptyMsg = appState.areaFilter === 'Favoritas'
+          ? 'Todavía no tienes carreras en Favoritas. Toca la ⭐ en cualquier carrera para guardarla.'
+          : 'No encontramos esa carrera con esos filtros.';
+        container.innerHTML = `
+          <div class="px-3 py-6 text-center space-y-2.5">
+            <p class="text-xs text-zinc-400">${emptyMsg}</p>
+            <button
+              type="button"
+              onclick="toggleCustomBuilder(true)"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/15 px-3.5 py-2 text-xs font-bold text-blue-300 hover:bg-blue-500/25"
+            >
+              + Crear mi carrera personalizada
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((c) => {
+        const uMeta = getUniMeta(c.uni);
+        const isSelected = c.id === appState.selectedCareerId;
+        const isFav = appState.favorites.includes(c.id);
+        const effCutoff = getEffectiveCutoff(c);
+
+        // Micro-etiquetas compactas
+        const miniTags = [];
+        if ((c.weights.m2 || 0) > 0) miniTags.push('<span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">M2</span>');
+        if ((c.weights.ranking || 0) >= 25) miniTags.push('<span class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">Alto Rank</span>');
+        if (c.electiva === 'ambas') miniTags.push('<span class="rounded bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-bold text-blue-300">Cs/Hist</span>');
+
+        const rowStyle = isSelected
+          ? 'border-blue-500/60 bg-blue-500/12'
+          : 'border-transparent bg-[#121216] hover:border-[#27272a] hover:bg-[#18181d]';
+
+        return `
+          <div class="flex items-center gap-2 rounded-xl border p-2 transition-all ${rowStyle}">
+            <button
+              type="button"
+              onclick="selectCareer('${c.id}', true)"
+              class="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+            >
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold ${uMeta.badge}">
+                    ${escapeHtml(c.uni)}
+                  </span>
+                  <span class="truncate text-xs sm:text-sm font-bold text-white">${escapeHtml(c.name)}</span>
+                </div>
+                <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                  ${c.sede ? `<span class="text-[10px] text-zinc-400">${escapeHtml(c.sede)}</span>` : ''}
+                  ${miniTags.join('')}
+                </div>
+              </div>
+
+              <div class="shrink-0 text-right">
+                <span class="block text-xs font-extrabold text-zinc-100">${effCutoff ? fmtCL(effCutoff, 1) : '—'}</span>
+                <span class="block text-[10px] text-zinc-500">corte ref.</span>
+              </div>
+            </button>
+
+            <div class="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onclick="toggleFavorite('${c.id}')"
+                aria-label="${isFav ? 'Quitar de favoritas' : 'Agregar a favoritas'}"
+                class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#27272a] bg-[#09090b] text-sm transition-all hover:border-amber-400/50 active:scale-90 ${isFav ? 'text-amber-400' : 'text-zinc-500'}"
+              >
+                ${isFav ? '★' : '☆'}
+              </button>
+              ${c.isCustom ? `
+                <button
+                  type="button"
+                  onclick="deleteCustomCareer('${c.id}')"
+                  aria-label="Eliminar carrera personalizada"
+                  title="Eliminar carrera creada"
+                  class="flex h-9 w-8 items-center justify-center rounded-xl border border-[#27272a] bg-[#09090b] text-zinc-500 hover:border-rose-500/40 hover:text-rose-400"
+                >
+                  ✕
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFavorite(careerId) {
+      const idx = appState.favorites.indexOf(careerId);
+      if (idx >= 0) {
+        appState.favorites.splice(idx, 1);
+        showToast('Quitada de Favoritas');
+      } else {
+        appState.favorites.push(careerId);
+        showToast('Guardada en ⭐ Favoritas');
+      }
+      storageSave(STORAGE_KEYS.FAVS, appState.favorites);
+      renderAreaChips();
+      renderResultsList();
+      updateSelectedFavIcon();
+    }
+
+    function toggleFavoriteSelected() {
+      const career = getSelectedCareer();
+      if (!career) return;
+      // Si es una carrera temporal no guardada, la guardamos automáticamente en customCareers
+      if (appState.tempCustomCareer && career.id === appState.tempCustomCareer.id) {
+        appState.customCareers.unshift({ ...career, isCustom: true });
+        appState.tempCustomCareer = null;
+        storageSave(STORAGE_KEYS.CUSTOMS, appState.customCareers);
+        populateUniFilterDropdown();
+      }
+      toggleFavorite(career.id);
+    }
+
+    function updateSelectedFavIcon() {
+      const btn = document.getElementById('selectedFavBtn');
+      const career = getSelectedCareer();
+      if (!btn || !career) return;
+      const isFav = appState.favorites.includes(career.id);
+      btn.textContent = isFav ? '★' : '☆';
+      btn.className = isFav
+        ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-amber-400/50 bg-amber-500/15 text-lg text-amber-400 transition-all active:scale-95'
+        : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#27272a] bg-[#18181d] text-lg text-zinc-400 transition-all hover:border-amber-400/50 hover:text-amber-300 active:scale-95';
+    }
+
+    // Modo Personalizado / Crear mi carrera
+    function toggleCustomBuilder(forceState) {
+      appState.customBuilderOpen = typeof forceState === 'boolean' ? forceState : !appState.customBuilderOpen;
+      const panel = document.getElementById('customBuilderPanel');
+      if (panel) panel.classList.toggle('hidden', !appState.customBuilderOpen);
+      if (appState.customBuilderOpen) {
+        updateCustomBuilderSum();
+      }
+    }
+
+    function getCustomBuilderWeights() {
+      const nem = parseNum(document.getElementById('cw-nem')?.value) || 0;
+      const ranking = parseNum(document.getElementById('cw-ranking')?.value) || 0;
+      const cl = parseNum(document.getElementById('cw-cl')?.value) || 0;
+      const m1 = parseNum(document.getElementById('cw-m1')?.value) || 0;
+      const m2 = parseNum(document.getElementById('cw-m2')?.value) || 0;
+      const elec = parseNum(document.getElementById('cw-elec')?.value) || 0;
+      const sum = cleanFloat(nem + ranking + cl + m1 + m2 + elec);
+      return { nem, ranking, cl, m1, m2, elec, sum };
+    }
+
+    function updateCustomBuilderSum() {
+      const { sum } = getCustomBuilderWeights();
+      const badge = document.getElementById('customSumBadge');
+      if (!badge) return;
+      if (Math.abs(sum - 100) < 0.001) {
+        badge.className = 'rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300';
+        badge.textContent = '✓ Total: 100%';
+      } else if (sum < 100) {
+        badge.className = 'rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300';
+        badge.textContent = `Total: ${sum}% (faltan ${cleanFloat(100 - sum)}%)`;
+      } else {
+        badge.className = 'rounded-full border border-rose-500/35 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-rose-300';
+        badge.textContent = `Total: ${sum}% (sobran ${cleanFloat(sum - 100)}%)`;
+      }
+    }
+
+    function applyCustomCareer(saveToFavs) {
+      const name = (document.getElementById('customCareerName')?.value || '').trim() || 'Mi Carrera Personalizada';
+      const uni = (document.getElementById('customUniSigla')?.value || '').trim().toUpperCase() || 'PERS';
+      const cutoffVal = parseNum(document.getElementById('customCutoff')?.value);
+      const electiva = document.getElementById('customElectiva')?.value || 'ciencias';
+      const w = getCustomBuilderWeights();
+      const errEl = document.getElementById('customBuilderError');
+
+      if (Math.abs(w.sum - 100) >= 0.001) {
+        if (errEl) {
+          errEl.textContent = `Tus porcentajes suman ${w.sum}%. Ajústalos para que sumen exactamente 100%.`;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (Number.isNaN(cutoffVal) || cutoffVal < 100 || cutoffVal > 1000) {
+        if (errEl) {
+          errEl.textContent = 'Ingresa un puntaje de corte válido entre 100 y 1000.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+
+      const newCareer = {
+        id: `custom-${Date.now()}`,
+        uni,
+        name,
+        sede: 'Personalizada',
+        area: 'Personalizada',
+        weights: {
+          nem: w.nem,
+          ranking: w.ranking,
+          cl: w.cl,
+          m1: w.m1,
+          m2: w.m2,
+          ciencias: electiva === 'historia' ? 0 : w.elec,
+          historia: electiva === 'historia' ? w.elec : 0
+        },
+        electiva,
+        corte: cleanFloat(cutoffVal),
+        isCustom: true
+      };
+
+      if (saveToFavs) {
+        appState.customCareers.unshift(newCareer);
+        storageSave(STORAGE_KEYS.CUSTOMS, appState.customCareers);
+        if (!appState.favorites.includes(newCareer.id)) {
+          appState.favorites.unshift(newCareer.id);
+          storageSave(STORAGE_KEYS.FAVS, appState.favorites);
+        }
+        populateUniFilterDropdown();
+        renderAreaChips();
+        showToast('Carrera guardada en ⭐ Favoritas');
+      } else {
+        appState.tempCustomCareer = newCareer;
+        showToast('Carrera personalizada cargada');
+      }
+
+      toggleCustomBuilder(false);
+      selectCareer(newCareer.id, true);
+    }
+
+    function deleteCustomCareer(id) {
+      appState.customCareers = appState.customCareers.filter((c) => c.id !== id);
+      appState.favorites = appState.favorites.filter((f) => f !== id);
+      storageSave(STORAGE_KEYS.CUSTOMS, appState.customCareers);
+      storageSave(STORAGE_KEYS.FAVS, appState.favorites);
+
+      if (appState.selectedCareerId === id) {
+        selectCareer('puc-ing', false);
+      }
+      populateUniFilterDropdown();
+      renderAreaChips();
+      renderResultsList();
+      showToast('Carrera personalizada eliminada');
+    }
+
+    /**
+     * =========================================================================
+     * 7. SELECCIÓN DE CARRERA, ELECTIVA INTELIGENTE Y CÁLCULO PONDERADO
+     * =========================================================================
+     */
+
+    function selectCareer(careerId, collapseList = true) {
+      appState.selectedCareerId = careerId;
+      if (!appState.tempCustomCareer || appState.tempCustomCareer.id !== careerId) {
+        storageSave(STORAGE_KEYS.SELECTED, careerId);
+      }
+
+      const career = getSelectedCareer();
+      appState.editWeights = false;
+      appState.weightsModified = false;
+      appState.showZeroRows = false;
+      appState.weights = { ...career.weights };
+
+      // Si acepta Ciencias o Historia, auto-selecciona la que más le conviene según sus puntajes
+      if (career.electiva === 'ambas') {
+        const sCs = parseNum(appState.scores.ciencias);
+        const sHist = parseNum(appState.scores.historia);
+        if (!Number.isNaN(sCs) && !Number.isNaN(sHist)) {
+          appState.electiveChoice = sHist > sCs ? 'historia' : 'ciencias';
+        }
+        const elecPct = career.weights.ciencias || career.weights.historia || 0;
+        appState.weights.ciencias = appState.electiveChoice === 'ciencias' ? elecPct : 0;
+        appState.weights.historia = appState.electiveChoice === 'historia' ? elecPct : 0;
+      }
+
+      if (collapseList) {
+        appState.resultsOpen = false;
+      }
+
+      closeInlineCutoffEditor();
+      renderSelectedCareerHeader();
+      updateElectiveUI();
+      updateEditWeightsUI();
+      renderPonderadoRows();
+      calculatePonderado();
+      renderResultsList();
+      syncFromPonderadoToMeta(false);
+    }
+
+    function renderSelectedCareerHeader() {
+      const career = getSelectedCareer();
+      const uMeta = getUniMeta(career.uni);
+
+      const badgeEl = document.getElementById('selectedUniBadge');
+      const areaEl = document.getElementById('selectedAreaLabel');
+      const titleEl = document.getElementById('selectedCareerTitle');
+      const tagsEl = document.getElementById('selectedBadgesContainer');
+
+      if (badgeEl) {
+        badgeEl.className = `inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px] font-extrabold tracking-wide ${uMeta.badge}`;
+        badgeEl.textContent = career.uni;
+      }
+      if (areaEl) {
+        areaEl.textContent = career.sede ? `${uMeta.name} · ${career.sede}` : uMeta.name;
+      }
+      if (titleEl) {
+        titleEl.textContent = career.name;
+      }
+      if (tagsEl) {
+        const tags = getCareerTags(career);
+        tagsEl.innerHTML = tags
+          .map((t) => `<span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${t.cls}">${t.text}</span>`)
+          .join('');
+      }
+      updateSelectedFavIcon();
+    }
+
+    function setElectiveChoice(choice) {
+      const career = getSelectedCareer();
+      if (career.electiva !== 'ambas') return;
+
+      appState.electiveChoice = choice;
+      const elecPct =
+        (parseNum(appState.weights.ciencias) || 0) + (parseNum(appState.weights.historia) || 0) ||
+        career.weights.ciencias ||
+        career.weights.historia;
+
+      appState.weights.ciencias = choice === 'ciencias' ? elecPct : 0;
+      appState.weights.historia = choice === 'historia' ? elecPct : 0;
+
+      updateElectiveUI();
+      renderPonderadoRows();
+      calculatePonderado();
+      syncFromPonderadoToMeta(false);
+    }
+
+    function updateElectiveUI() {
+      const career = getSelectedCareer();
+      const wrapper = document.getElementById('electiveChoiceWrapper');
+      const btnCs = document.getElementById('electiveBtn-ciencias');
+      const btnHist = document.getElementById('electiveBtn-historia');
+      const hintEl = document.getElementById('bestElectiveHint');
+
+      if (!wrapper || !btnCs || !btnHist) return;
+
+      if (career.electiva !== 'ambas') {
+        wrapper.classList.add('hidden');
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+
+      if (appState.electiveChoice === 'ciencias') {
+        btnCs.className = 'rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all';
+        btnHist.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition-all';
+      } else {
+        btnHist.className = 'rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all';
+        btnCs.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition-all';
+      }
+
+      // Indicar cuál electiva conviene más si el usuario tiene ambos puntajes
+      if (hintEl) {
+        const sCs = parseNum(appState.scores.ciencias);
+        const sHist = parseNum(appState.scores.historia);
+        const elecPct = (parseNum(appState.weights.ciencias) || 0) + (parseNum(appState.weights.historia) || 0);
+
+        if (!Number.isNaN(sCs) && !Number.isNaN(sHist) && sCs >= 100 && sHist >= 100 && sCs !== sHist) {
+          const best = sCs > sHist ? 'ciencias' : 'historia';
+          const bestName = best === 'ciencias' ? 'Ciencias' : 'Historia';
+          const pondGain = cleanFloat((Math.abs(sCs - sHist) * elecPct) / 100);
+          const alreadyBest = appState.electiveChoice === best;
+
+          hintEl.classList.remove('hidden');
+          hintEl.innerHTML = alreadyBest
+            ? `<span class="font-semibold text-emerald-300">✓ Estás usando tu mejor electiva (${bestName} te suma +${fmtCL(pondGain, 1)} pts ponderados).</span>`
+            : `<span class="font-semibold text-amber-300">Tip: Con ${bestName} (${best === 'ciencias' ? sCs : sHist}) subes +${fmtCL(pondGain, 1)} pts.</span>
+               <button type="button" onclick="setElectiveChoice('${best}')" class="shrink-0 rounded-lg bg-emerald-500/20 px-2 py-0.5 font-bold text-emerald-300 hover:bg-emerald-500/30">Cambiar</button>`;
+        } else {
+          hintEl.classList.add('hidden');
+        }
+      }
+    }
+
+    // Edición Inline del Puntaje de Corte
+    function openInlineCutoffEditor() {
+      const career = getSelectedCareer();
+      const eff = getEffectiveCutoff(career);
+      const displayGroup = document.getElementById('cutoffDisplayGroup');
+      const editGroup = document.getElementById('cutoffEditGroup');
+      const input = document.getElementById('inlineCutoffInput');
+      const resetBtn = document.getElementById('resetCutoffBtn');
+
+      if (displayGroup) displayGroup.classList.add('hidden');
+      if (editGroup) editGroup.classList.remove('hidden');
+      if (input) {
+        input.value = eff ? fmtCL(eff, 1) : '';
+        input.focus();
+        input.select();
+      }
+      if (resetBtn) {
+        const hasOverride = Object.prototype.hasOwnProperty.call(appState.cutoffOverrides, career.id);
+        resetBtn.classList.toggle('hidden', !hasOverride);
+      }
+    }
+
+    function closeInlineCutoffEditor() {
+      const displayGroup = document.getElementById('cutoffDisplayGroup');
+      const editGroup = document.getElementById('cutoffEditGroup');
+      if (displayGroup) displayGroup.classList.remove('hidden');
+      if (editGroup) editGroup.classList.add('hidden');
+    }
+
+    function saveInlineCutoff() {
+      const career = getSelectedCareer();
+      const val = parseNum(document.getElementById('inlineCutoffInput')?.value);
+      if (Number.isNaN(val) || val < 100 || val > 1000) {
+        showToast('Ingresa un corte entre 100 y 1000');
+        return;
+      }
+      appState.cutoffOverrides[career.id] = cleanFloat(val);
+      storageSave(STORAGE_KEYS.CUTOFFS, appState.cutoffOverrides);
+      closeInlineCutoffEditor();
+      calculatePonderado();
+      renderResultsList();
+      syncFromPonderadoToMeta(false);
+      showToast(`Corte actualizado a ${fmtCL(val, 1)} pts`);
+    }
+
+    function resetInlineCutoff() {
+      const career = getSelectedCareer();
+      delete appState.cutoffOverrides[career.id];
+      storageSave(STORAGE_KEYS.CUTOFFS, appState.cutoffOverrides);
+      closeInlineCutoffEditor();
+      calculatePonderado();
+      renderResultsList();
+      syncFromPonderadoToMeta(false);
+      showToast('Corte referencial restaurado');
+    }
+
+    // Edición de ponderaciones %
+    function toggleEditWeights() {
+      appState.editWeights = !appState.editWeights;
+      if (appState.editWeights) appState.showZeroRows = true;
+      updateEditWeightsUI();
+      renderPonderadoRows();
+      calculatePonderado();
+    }
+
+    function updateEditWeightsUI() {
+      const btn = document.getElementById('toggleEditWeightsBtn');
+      const label = document.getElementById('toggleEditWeightsLabel');
+      const restoreBtn = document.getElementById('restoreCareerWeightsBtn');
+
+      if (btn && label) {
+        if (appState.editWeights) {
+          btn.className = 'inline-flex items-center gap-1.5 rounded-xl border border-blue-500/50 bg-blue-500/20 px-3 py-2 text-xs font-bold text-blue-200 transition-all';
+          label.textContent = 'Listo con %';
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 rounded-xl border border-[#27272a] bg-[#18181d] px-3 py-2 text-xs font-bold text-zinc-200 hover:border-blue-500/50 hover:text-white transition-all';
+          label.textContent = 'Editar %';
+        }
+      }
+      if (restoreBtn) {
+        restoreBtn.classList.toggle('hidden', !appState.weightsModified);
+      }
+    }
+
+    function restoreCurrentCareerWeights() {
+      selectCareer(appState.selectedCareerId, false);
+      showToast('Porcentajes originales restaurados');
+    }
+
+    function toggleZeroRows() {
+      appState.showZeroRows = !appState.showZeroRows;
+      const zeroContainer = document.getElementById('pondZeroRows');
+      const chevron = document.getElementById('pondZeroChevron');
+      if (zeroContainer) zeroContainer.classList.toggle('hidden', !appState.showZeroRows);
+      if (chevron) chevron.classList.toggle('rotate-180', appState.showZeroRows);
+    }
+
+    function buildPondRowHTML(f, isZeroRow) {
+      const career = getSelectedCareer();
+      const scoreVal = appState.scores[f.id] ?? '';
+      const weightVal = appState.weights[f.id] ?? 0;
+
+      let labelDisplay = f.label;
+      if (career.electiva === 'ambas' && !isZeroRow && (f.id === 'ciencias' || f.id === 'historia')) {
+        labelDisplay = `Electiva (${f.short})`;
+      }
+
+      const weightCell = appState.editWeights
+        ? `
+          <div class="relative">
+            <input
+              id="pondWeight-${f.id}"
+              type="text"
+              inputmode="decimal"
+              value="${weightVal}"
+              oninput="onPondInput('${f.id}', 'weight', this.value)"
+              aria-label="Porcentaje ${f.label}"
+              class="w-full rounded-xl border border-blue-500/45 bg-[#09090b] py-2 pl-1.5 pr-6 text-center text-base font-bold text-blue-200 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            />
+            <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-blue-400">%</span>
+          </div>
+        `
+        : `
+          <div class="flex h-[42px] items-center justify-center rounded-xl border border-[#27272a] bg-[#09090b] text-sm font-bold ${isZeroRow ? 'text-zinc-500' : 'text-zinc-200'}">
+            ${weightVal}%
+          </div>
+        `;
+
+      return `
+        <div class="grid grid-cols-12 items-center gap-2 rounded-2xl border border-[#27272a]/85 bg-[#18181d]/75 p-2 transition-all ${isZeroRow ? 'opacity-65' : ''}">
+          <div class="col-span-5 sm:col-span-6 pl-1">
+            <span class="block text-xs sm:text-sm font-semibold text-white">${labelDisplay}</span>
+            <span id="pondContrib-${f.id}" class="text-[11px] font-medium text-zinc-400">+0,0 pts</span>
+          </div>
+          <div class="col-span-4 sm:col-span-3">
+            <input
+              id="pondScore-${f.id}"
+              type="text"
+              inputmode="decimal"
+              value="${scoreVal}"
+              oninput="onPondInput('${f.id}', 'score', this.value)"
+              placeholder="100-1000"
+              aria-label="Puntaje ${f.label}"
+              class="w-full rounded-xl border border-[#27272a] bg-[#09090b] px-2.5 py-2 text-center text-base font-bold text-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+            />
+          </div>
+          <div class="col-span-3">
+            ${weightCell}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPonderadoRows() {
+      const activeContainer = document.getElementById('pondActiveRows');
+      const zeroSection = document.getElementById('pondZeroSection');
+      const zeroContainer = document.getElementById('pondZeroRows');
+      const zeroToggleText = document.getElementById('pondZeroToggleText');
+      const chevron = document.getElementById('pondZeroChevron');
+
+      if (!activeContainer || !zeroSection || !zeroContainer) return;
+
+      const activeList = [];
+      const zeroList = [];
+
+      FACTORS.forEach((f) => {
+        const w = parseNum(appState.weights[f.id]);
+        if (appState.editWeights || (!Number.isNaN(w) && w > 0)) {
+          activeList.push(f);
+        } else {
+          zeroList.push(f);
+        }
+      });
+
+      activeContainer.innerHTML = activeList
+        .map((f) => buildPondRowHTML(f, (parseNum(appState.weights[f.id]) || 0) <= 0))
+        .join('');
+
+      if (zeroList.length > 0) {
+        zeroSection.classList.remove('hidden');
+        if (zeroToggleText) {
+          zeroToggleText.textContent = `Pruebas con 0% (${zeroList.map((f) => f.short).join(', ')})`;
+        }
+        zeroContainer.innerHTML = zeroList.map((f) => buildPondRowHTML(f, true)).join('');
+        zeroContainer.classList.toggle('hidden', !appState.showZeroRows);
+        if (chevron) chevron.classList.toggle('rotate-180', appState.showZeroRows);
+      } else {
+        zeroSection.classList.add('hidden');
+      }
+    }
+
+    function onPondInput(id, field, rawVal) {
+      if (field === 'score') {
+        appState.scores[id] = rawVal;
+        storageSave(STORAGE_KEYS.SCORES, appState.scores);
+        updateElectiveUI();
+      } else {
+        appState.weights[id] = rawVal;
+        appState.weightsModified = true;
+        updateEditWeightsUI();
+      }
+      calculatePonderado();
+    }
+
+    function calculatePonderado() {
+      const career = getSelectedCareer();
+      const effCutoff = getEffectiveCutoff(career);
+
+      let totalScore = 0;
+      let weightSum = 0;
+      const warnings = [];
+
+      FACTORS.forEach((f) => {
+        const s = parseNum(appState.scores[f.id]);
+        const w = parseNum(appState.weights[f.id]);
+        const safeW = Number.isNaN(w) || w < 0 ? 0 : w;
+        const safeS = Number.isNaN(s) ? 0 : s;
+
+        weightSum += safeW;
+        const contrib = (safeS * safeW) / 100;
+        totalScore += contrib;
+
+        const contribEl = document.getElementById(`pondContrib-${f.id}`);
+        if (contribEl) {
+          contribEl.textContent = safeW === 0 ? 'No pondera (0%)' : `+${fmtCL(contrib, 1)} pts`;
+        }
+
+        if (safeW > 0 && !Number.isNaN(s) && (s < 100 || s > 1000)) {
+          warnings.push(`${f.short} fuera de rango (100–1000)`);
+        }
+      });
+
+      weightSum = cleanFloat(weightSum);
+      totalScore = cleanFloat(totalScore);
+      appState.lastPondResult = totalScore;
+      appState.lastPondSum = weightSum;
+
+      const scoreEl = document.getElementById('pondFinalScore');
+      const sumBadgeEl = document.getElementById('pondSumBadge');
+      const diffTextEl = document.getElementById('pondCutoffDiffText');
+      const cutoffRefEl = document.getElementById('pondCutoffRefLabel');
+      const barEl = document.getElementById('pondProgressBar');
+      const markerEl = document.getElementById('pondCutoffMarker');
+      const cardEl = document.getElementById('pondResultCard');
+      const valMsgEl = document.getElementById('pondValidationMsg');
+
+      if (scoreEl) scoreEl.textContent = fmtCL(totalScore, 1);
+
+      if (sumBadgeEl) {
+        if (Math.abs(weightSum - 100) < 0.001) {
+          sumBadgeEl.className = 'inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300';
+          sumBadgeEl.innerHTML = '<span>✓</span><span>Total: 100%</span>';
+        } else if (weightSum < 100) {
+          sumBadgeEl.className = 'inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300';
+          sumBadgeEl.innerHTML = `<span>!</span><span>${weightSum}% (faltan ${cleanFloat(100 - weightSum)}%)</span>`;
+        } else {
+          sumBadgeEl.className = 'inline-flex items-center gap-1 rounded-full border border-rose-500/35 bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-300';
+          sumBadgeEl.innerHTML = `<span>!</span><span>${weightSum}% (sobran ${cleanFloat(weightSum - 100)}%)</span>`;
+        }
+      }
+
+      const pctBar = Math.max(0, Math.min(100, ((totalScore - 100) / 900) * 100));
+      if (barEl) barEl.style.width = `${pctBar}%`;
+
+      if (effCutoff && Math.abs(weightSum - 100) < 0.001) {
+        const diff = cleanFloat(totalScore - effCutoff);
+        const cutoffPct = Math.max(0, Math.min(100, ((effCutoff - 100) / 900) * 100));
+        const isEdited = Object.prototype.hasOwnProperty.call(appState.cutoffOverrides, career.id);
+
+        if (markerEl) {
+          markerEl.classList.remove('hidden');
+          markerEl.style.left = `${cutoffPct}%`;
+        }
+        if (cutoffRefEl) {
+          cutoffRefEl.textContent = `Corte ${isEdited ? 'editado' : 'ref'}: ${fmtCL(effCutoff, 1)}`;
+        }
+
+        if (diff >= 0) {
+          diffTextEl.className = 'text-xs sm:text-sm font-extrabold text-emerald-400';
+          diffTextEl.textContent = `+${fmtCL(diff, 1)} pts sobre el corte`;
+          barEl.className = 'h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300';
+          cardEl.className = 'relative overflow-hidden rounded-3xl border border-emerald-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+        } else {
+          const missing = Math.abs(diff);
+          const isClose = missing <= 40;
+          diffTextEl.className = isClose
+            ? 'text-xs sm:text-sm font-extrabold text-amber-400'
+            : 'text-xs sm:text-sm font-extrabold text-rose-400';
+          diffTextEl.textContent = `-${fmtCL(missing, 1)} pts bajo el corte`;
+          barEl.className = isClose
+            ? 'h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-300'
+            : 'h-full rounded-full bg-gradient-to-r from-rose-600 to-rose-400 transition-all duration-300';
+          cardEl.className = isClose
+            ? 'relative overflow-hidden rounded-3xl border border-amber-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300'
+            : 'relative overflow-hidden rounded-3xl border border-rose-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+        }
+      } else {
+        if (markerEl) markerEl.classList.add('hidden');
+        if (cutoffRefEl) cutoffRefEl.textContent = effCutoff ? `Corte ref: ${fmtCL(effCutoff, 1)}` : 'Sin corte';
+        diffTextEl.className = 'text-xs font-semibold text-amber-300';
+        diffTextEl.textContent = 'Ajusta tus % a 100% para comparar contra el corte';
+        barEl.className = 'h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300';
+        cardEl.className = 'relative overflow-hidden rounded-3xl border border-[#27272a] bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+      }
+
+      if (valMsgEl) {
+        if (warnings.length > 0) {
+          valMsgEl.textContent = `Ojo: ${warnings.join(' · ')}. La escala PAES va de 100 a 1000 puntos.`;
+          valMsgEl.classList.remove('hidden');
+        } else {
+          valMsgEl.classList.add('hidden');
+        }
+      }
+    }
+
+    function resetDemoScores() {
+      appState.scores = { ...DEFAULT_SCORES };
+      storageSave(STORAGE_KEYS.SCORES, appState.scores);
+      updateElectiveUI();
+      renderPonderadoRows();
+      calculatePonderado();
+      showToast('Puntajes de ejemplo restaurados');
+    }
+
+    function jumpToMetaFromPonderado() {
+      syncFromPonderadoToMeta(false);
+      switchTab('meta');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyPonderadoResult() {
+      const career = getSelectedCareer();
+      const effCutoff = getEffectiveCutoff(career);
+
+      const lines = FACTORS
+        .filter((f) => (parseNum(appState.weights[f.id]) || 0) > 0)
+        .map((f) => `• ${f.short}: ${appState.scores[f.id] || 0} pts (${appState.weights[f.id]}%)`);
+
+      let cutoffLine = '';
+      if (effCutoff && Math.abs(appState.lastPondSum - 100) < 0.001) {
+        const diff = cleanFloat(appState.lastPondResult - effCutoff);
+        cutoffLine = diff >= 0
+          ? `\n✅ +${fmtCL(diff, 1)} pts sobre el corte ref. (${fmtCL(effCutoff, 1)})`
+          : `\n📍 -${fmtCL(Math.abs(diff), 1)} pts bajo el corte ref. (${fmtCL(effCutoff, 1)})`;
+      }
+
+      const text = `🎯 ${career.uni} · ${career.name}\nPuntaje Ponderado: ${fmtCL(appState.lastPondResult, 1)} pts${cutoffLine}\n\n${lines.join('\n')}\n\nCalculado en CuantoSaco`;
+      copyToClipboard(text, '¡Copiado para WhatsApp!');
+    }
+
+    /**
+     * =========================================================================
+     * 8. PESTAÑA 2: ¿CUÁNTO NECESITO? (DESPEJAR PRUEBA)
+     * =========================================================================
+     */
+
+    function syncFromPonderadoToMeta(notify = true) {
+      const career = getSelectedCareer();
+      const effCutoff = getEffectiveCutoff(career);
+
+      metaState.careerLabel = `${career.uni} · ${career.name}`;
+      metaState.cutoffRef = effCutoff;
+      metaState.scores = { ...appState.scores };
+      metaState.weights = { ...appState.weights };
+
+      const targetInput = document.getElementById('metaTargetInput');
+      if (targetInput && effCutoff) {
+        targetInput.value = fmtCL(effCutoff, 1);
+      }
+
+      const loadedLabel = document.getElementById('metaLoadedCareerLabel');
+      const cutoffHint = document.getElementById('metaCutoffHint');
+      const refQuickBtn = document.getElementById('metaRefQuickBtn');
+
+      if (loadedLabel) loadedLabel.textContent = metaState.careerLabel;
+      if (cutoffHint) cutoffHint.textContent = effCutoff ? `Ref: ${fmtCL(effCutoff, 1)}` : 'Meta libre';
+      if (refQuickBtn) {
+        if (effCutoff) {
+          refQuickBtn.classList.remove('hidden');
+          refQuickBtn.textContent = `Corte (${fmtCL(effCutoff, 1)})`;
+        } else {
+          refQuickBtn.classList.add('hidden');
+        }
+      }
+
+      populateMetaUnknownDropdown();
+      renderMetaRows();
+      calculateMeta();
+
+      if (notify) showToast('Carrera y puntajes traídos');
+    }
+
+    function populateMetaUnknownDropdown() {
+      const selectEl = document.getElementById('metaUnknownSelect');
+      if (!selectEl) return;
+
+      let candidates = FACTORS.filter((f) => f.isTest && (parseNum(metaState.weights[f.id]) || 0) > 0);
+      if (candidates.length === 0) {
+        candidates = FACTORS.filter((f) => (parseNum(metaState.weights[f.id]) || 0) > 0);
+      }
+
+      if (candidates.length === 0) {
+        selectEl.innerHTML = '<option value="">Sin pruebas activas</option>';
+        metaState.unknown = '';
+        return;
+      }
+
+      if (!candidates.some((c) => c.id === metaState.unknown)) {
+        const sorted = [...candidates].sort(
+          (a, b) => (parseNum(metaState.weights[b.id]) || 0) - (parseNum(metaState.weights[a.id]) || 0)
+        );
+        metaState.unknown = sorted[0].id;
+      }
+
+      selectEl.innerHTML = candidates
+        .map((f) => `<option value="${f.id}" ${f.id === metaState.unknown ? 'selected' : ''}>${f.label} (${metaState.weights[f.id]}%)</option>`)
+        .join('');
+    }
+
+    function onMetaUnknownChange(factorId) {
+      metaState.unknown = factorId;
+      renderMetaRows();
+      calculateMeta();
+    }
+
+    function setMetaTarget(val) {
+      const input = document.getElementById('metaTargetInput');
+      if (input) input.value = fmtCL(val, val % 1 === 0 ? 0 : 1);
+      calculateMeta();
+    }
+
+    function applyMetaRefCutoff() {
+      if (metaState.cutoffRef) setMetaTarget(metaState.cutoffRef);
+    }
+
+    function renderMetaRows() {
+      const container = document.getElementById('metaRowsContainer');
+      if (!container) return;
+
+      const activeFactors = FACTORS.filter((f) => (parseNum(metaState.weights[f.id]) || 0) > 0);
+      if (activeFactors.length === 0) {
+        container.innerHTML = '<p class="text-xs text-zinc-400">No hay factores activos. Revisa los % en Ponderado PAES.</p>';
+        return;
+      }
+
+      container.innerHTML = activeFactors.map((f) => {
+        const isUnknown = f.id === metaState.unknown;
+        const w = metaState.weights[f.id];
+
+        if (isUnknown) {
+          return `
+            <div class="grid grid-cols-12 items-center gap-2 rounded-2xl border border-blue-500/45 bg-blue-500/12 p-2.5">
+              <div class="col-span-6 pl-1">
+                <span class="block text-xs sm:text-sm font-bold text-white">${f.label}</span>
+                <span class="text-[11px] font-semibold text-blue-300">Prueba a despejar (${w}%)</span>
+              </div>
+              <div class="col-span-6">
+                <div class="flex h-[42px] items-center justify-center rounded-xl border border-dashed border-blue-400/50 bg-[#09090b]/80 text-xs font-bold text-blue-300">
+                  ¿? Incógnita
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="grid grid-cols-12 items-center gap-2 rounded-2xl border border-[#27272a]/85 bg-[#18181d]/75 p-2">
+            <div class="col-span-6 pl-1.5">
+              <span class="block text-xs sm:text-sm font-semibold text-white">${f.label}</span>
+              <span class="text-[11px] font-medium text-zinc-400">Pondera ${w}%</span>
+            </div>
+            <div class="col-span-6">
+              <input
+                type="text"
+                inputmode="decimal"
+                value="${metaState.scores[f.id] ?? ''}"
+                oninput="onMetaScoreInput('${f.id}', this.value)"
+                placeholder="100-1000"
+                aria-label="Puntaje ${f.label}"
+                class="w-full rounded-xl border border-[#27272a] bg-[#09090b] px-3 py-2 text-center text-base font-bold text-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onMetaScoreInput(id, val) {
+      metaState.scores[id] = val;
+      calculateMeta();
+    }
+
+    function calculateMeta() {
+      const targetScore = parseNum(document.getElementById('metaTargetInput')?.value);
+      const unknownFactor = FACTORS.find((f) => f.id === metaState.unknown);
+
+      const labelEl = document.getElementById('metaResultLabel');
+      const scoreEl = document.getElementById('metaRequiredScore');
+      const badgeEl = document.getElementById('metaDifficultyBadge');
+      const msgEl = document.getElementById('metaResultMessage');
+      const barWrap = document.getElementById('metaBarWrapper');
+      const barEl = document.getElementById('metaDifficultyBar');
+      const sumBadge = document.getElementById('metaSumBadge');
+      const cardEl = document.getElementById('metaResultCard');
+
+      let weightSum = 0;
+      let knownPoints = 0;
+      let unknownWeight = 0;
+
+      FACTORS.forEach((f) => {
+        const w = parseNum(metaState.weights[f.id]);
+        const safeW = Number.isNaN(w) || w < 0 ? 0 : w;
+        weightSum += safeW;
+        if (f.id === metaState.unknown) {
+          unknownWeight = safeW;
+        } else {
+          const s = parseNum(metaState.scores[f.id]);
+          knownPoints += ((Number.isNaN(s) ? 0 : s) * safeW) / 100;
+        }
+      });
+
+      weightSum = cleanFloat(weightSum);
+
+      if (sumBadge) {
+        if (Math.abs(weightSum - 100) < 0.001) {
+          sumBadge.className = 'inline-flex items-center rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300';
+          sumBadge.textContent = '✓ Suma 100%';
+        } else {
+          sumBadge.className = 'inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300';
+          sumBadge.textContent = `Suma ${weightSum}%`;
+        }
+      }
+
+      if (labelEl) {
+        const tTxt = !Number.isNaN(targetScore) ? `${fmtCL(targetScore, 1)} pts` : 'tu meta';
+        labelEl.textContent = unknownFactor
+          ? `Para llegar a ${tTxt} necesitas en ${unknownFactor.short}`
+          : 'Selecciona una prueba';
+      }
+
+      if (Number.isNaN(targetScore) || targetScore < 100 || targetScore > 1000) {
+        metaState.lastValid = false;
+        scoreEl.textContent = '—';
+        badgeEl.className = 'inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-bold text-zinc-300';
+        badgeEl.textContent = 'Ingresa meta';
+        msgEl.textContent = 'Escribe un puntaje de corte objetivo entre 100 y 1000.';
+        barWrap.classList.add('hidden');
+        return;
+      }
+
+      if (!unknownFactor || unknownWeight <= 0 || Math.abs(weightSum - 100) >= 0.001) {
+        metaState.lastValid = false;
+        scoreEl.textContent = '—';
+        badgeEl.className = 'inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300';
+        badgeEl.textContent = 'Revisa los %';
+        msgEl.textContent = `Las ponderaciones suman ${weightSum}%. Ajústalas a 100% en Ponderado PAES y toca "Traer de Ponderado".`;
+        barWrap.classList.add('hidden');
+        return;
+      }
+
+      const exactNeeded = cleanFloat((targetScore - knownPoints) / (unknownWeight / 100));
+      const roundedUp = Math.ceil(exactNeeded - 1e-6);
+      metaState.lastNeeded = exactNeeded;
+      metaState.lastValid = true;
+      barWrap.classList.remove('hidden');
+
+      // Ya sobre el corte (<= 100)
+      if (exactNeeded <= 100) {
+        const minTotal = cleanFloat(knownPoints + (100 * unknownWeight) / 100);
+        scoreEl.textContent = '≤ 100 pts';
+        badgeEl.className = 'inline-flex items-center rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300';
+        badgeEl.textContent = '¡Ya estás sobre el corte!';
+        msgEl.textContent = `Incluso con el puntaje mínimo (100) en ${unknownFactor.label} llegarías a ${fmtCL(minTotal, 1)} ponderado, superando tu meta de ${fmtCL(targetScore, 1)} pts.`;
+        barEl.style.width = '10%';
+        barEl.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-emerald-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+        return;
+      }
+
+      // Matemáticamente inalcanzable (> 1000)
+      if (exactNeeded > 1000) {
+        const maxWith1000 = cleanFloat(knownPoints + (1000 * unknownWeight) / 100);
+        const deficitWeighted = cleanFloat(targetScore - maxWith1000);
+        scoreEl.textContent = `${Math.ceil(exactNeeded)} pts`;
+        badgeEl.className = 'inline-flex items-center rounded-full border border-rose-500/35 bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-300';
+        badgeEl.textContent = 'No alcanza (>1000)';
+        msgEl.textContent = `Matemáticamente no alcanza solo con ${unknownFactor.short}: incluso con 1000 llegarías a ${fmtCL(maxWith1000, 1)} ponderado. Necesitas subir al menos +${fmtCL(deficitWeighted, 1)} pts ponderados extra entre tus otras pruebas.`;
+        barEl.style.width = '100%';
+        barEl.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-rose-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+        return;
+      }
+
+      // Alcanzable (101 - 1000)
+      scoreEl.textContent = `${roundedUp} pts`;
+      const barPct = Math.max(8, Math.min(100, ((roundedUp - 100) / 900) * 100));
+      barEl.style.width = `${barPct}%`;
+
+      if (roundedUp <= 700) {
+        badgeEl.className = 'inline-flex items-center rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300';
+        badgeEl.textContent = 'Alcanzable';
+        barEl.className = 'h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-emerald-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+      } else if (roundedUp <= 850) {
+        badgeEl.className = 'inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300';
+        badgeEl.textContent = 'Exigente';
+        barEl.className = 'h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-amber-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+      } else {
+        badgeEl.className = 'inline-flex items-center rounded-full border border-rose-500/35 bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-300';
+        badgeEl.textContent = 'Al límite';
+        barEl.className = 'h-full rounded-full bg-gradient-to-r from-rose-600 to-rose-400 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-rose-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+      }
+
+      msgEl.textContent = `Necesitas sacar ${roundedUp} pts en ${unknownFactor.label} (${unknownWeight}%) para llegar a ${fmtCL(targetScore, 1)} ponderado. Te quedan ${1000 - roundedUp} pts bajo el máximo.`;
+    }
+
+    function copyMetaResult() {
+      if (!metaState.lastValid || metaState.lastNeeded === null) {
+        showToast('Revisa tu meta y los % antes de copiar');
+        return;
+      }
+      const targetStr = document.getElementById('metaTargetInput').value;
+      const unknownFactor = FACTORS.find((f) => f.id === metaState.unknown);
+
+      let line = '';
+      if (metaState.lastNeeded <= 100) {
+        line = `✅ ¡Ya estoy sobre la meta de ${targetStr} pts incluso con puntaje mínimo en ${unknownFactor.short}!`;
+      } else if (metaState.lastNeeded > 1000) {
+        line = `⚠️ Necesitaría ${Math.ceil(metaState.lastNeeded)} pts en ${unknownFactor.short} (supera 1000 — debo subir otras pruebas).`;
+      } else {
+        line = `🎯 Necesito ${Math.ceil(metaState.lastNeeded - 1e-6)} pts en ${unknownFactor.label} para llegar a ${targetStr} pts.`;
+      }
+
+      const text = `⚡ Meta PAES · ${metaState.careerLabel}\n${line}\n\nCalculado en CuantoSaco`;
+      copyToClipboard(text, '¡Copiado para WhatsApp!');
+    }
+
+    /**
+     * =========================================================================
+     * 9. PESTAÑA 3: NOTA EXAMEN (ESCALA 1.0 A 7.0)
+     * =========================================================================
+     */
+
+    function switchExamMode(mode) {
+      examState.mode = mode;
+      const btnRapido = document.getElementById('examSubBtn-rapido');
+      const btnNotas = document.getElementById('examSubBtn-notas');
+      const panelRapido = document.getElementById('examPanel-rapido');
+      const panelNotas = document.getElementById('examPanel-notas');
+
+      if (mode === 'rapido') {
+        btnRapido.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all';
+        btnNotas.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-zinc-200 transition-all';
+        panelRapido.classList.remove('hidden');
+        panelNotas.classList.add('hidden');
+      } else {
+        btnNotas.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition-all';
+        btnRapido.className = 'rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-zinc-200 transition-all';
+        panelNotas.classList.remove('hidden');
+        panelRapido.classList.add('hidden');
+        renderGradeRows();
+      }
+      calculateExam();
+    }
+
+    function setExamWeight(pct) {
+      const el = document.getElementById('examQuickWeight');
+      if (el) el.value = pct;
+      calculateExam();
+    }
+
+    function setExamTarget(grade) {
+      const el = document.getElementById('examTargetGrade');
+      if (el) el.value = grade;
+      calculateExam();
+    }
+
+    function renderGradeRows() {
+      const container = document.getElementById('notasListContainer');
+      if (!container) return;
+
+      container.innerHTML = examState.rows.map((row, idx) => `
+        <div class="grid grid-cols-12 items-center gap-2 rounded-2xl border border-[#27272a]/85 bg-[#18181d]/75 p-2">
+          <div class="col-span-5">
+            <input
+              type="text"
+              value="${escapeHtml(row.name)}"
+              oninput="updateGradeRow(${row.id}, 'name', this.value)"
+              placeholder="Nota ${idx + 1}"
+              aria-label="Nombre evaluación ${idx + 1}"
+              class="w-full rounded-xl border border-transparent bg-transparent px-2 py-2 text-xs sm:text-sm font-semibold text-white focus:border-[#27272a] focus:bg-[#09090b] focus:outline-none"
+            />
+          </div>
+          <div class="col-span-3">
+            <input
+              type="text"
+              inputmode="decimal"
+              value="${escapeHtml(row.grade)}"
+              oninput="updateGradeRow(${row.id}, 'grade', this.value)"
+              placeholder="5,0"
+              aria-label="Nota ${idx + 1}"
+              class="w-full rounded-xl border border-[#27272a] bg-[#09090b] px-2 py-2 text-center text-base font-bold text-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            />
+          </div>
+          <div class="col-span-3">
+            <div class="relative">
+              <input
+                type="text"
+                inputmode="decimal"
+                value="${escapeHtml(row.weight)}"
+                oninput="updateGradeRow(${row.id}, 'weight', this.value)"
+                placeholder="20"
+                aria-label="Peso ${idx + 1}"
+                class="w-full rounded-xl border border-[#27272a] bg-[#09090b] py-2 pl-1.5 pr-5 text-center text-base font-semibold text-zinc-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+              <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-500">%</span>
+            </div>
+          </div>
+          <div class="col-span-1 flex justify-center">
+            <button
+              type="button"
+              onclick="removeGradeRow(${row.id})"
+              aria-label="Eliminar evaluación"
+              class="flex h-8 w-8 items-center justify-center rounded-xl text-zinc-500 hover:bg-rose-500/15 hover:text-rose-400 transition-colors"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addGradeRow() {
+      examState.rows.push({
+        id: examState.nextRowId++,
+        name: `Nota ${examState.rows.length + 1}`,
+        grade: '',
+        weight: '10'
+      });
+      renderGradeRows();
+      calculateExam();
+    }
+
+    function removeGradeRow(id) {
+      if (examState.rows.length <= 1) {
+        showToast('Deja al menos una evaluación');
+        return;
+      }
+      examState.rows = examState.rows.filter((r) => r.id !== id);
+      renderGradeRows();
+      calculateExam();
+    }
+
+    function updateGradeRow(id, field, val) {
+      const row = examState.rows.find((r) => r.id === id);
+      if (row) row[field] = val;
+      calculateExam();
+    }
+
+    function calculateExam() {
+      const targetVal = parseNum(document.getElementById('examTargetGrade')?.value);
+      const labelEl = document.getElementById('examResultLabel');
+      const gradeEl = document.getElementById('examNeededGrade');
+      const exactEl = document.getElementById('examExactSub');
+      const badgeEl = document.getElementById('examStatusBadge');
+      const msgEl = document.getElementById('examResultMessage');
+      const barWrap = document.getElementById('examBarWrapper');
+      const barEl = document.getElementById('examProgressBar');
+      const cardEl = document.getElementById('examResultCard');
+
+      if (Number.isNaN(targetVal) || targetVal < 1.0 || targetVal > 7.0) {
+        gradeEl.textContent = '—';
+        exactEl.textContent = '';
+        badgeEl.className = 'inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-bold text-zinc-300';
+        badgeEl.textContent = 'Escala 1,0–7,0';
+        msgEl.textContent = 'Ingresa una nota final deseada entre 1,0 y 7,0 (acepta punto o coma).';
+        barWrap.classList.add('hidden');
+        examState.lastSummaryText = '';
+        return;
+      }
+
+      let currentAccumulatedPoints = 0;
+      let examWeightPct = 0;
+      let contextDesc = '';
+
+      if (examState.mode === 'rapido') {
+        const avg = parseNum(document.getElementById('examQuickAvg')?.value);
+        const wExam = parseNum(document.getElementById('examQuickWeight')?.value);
+        const presWeightEl = document.getElementById('examQuickPresWeight');
+
+        if (!Number.isNaN(wExam) && wExam > 0 && wExam < 100) {
+          if (presWeightEl) presWeightEl.textContent = `Vale ${cleanFloat(100 - wExam)}%`;
+        } else if (presWeightEl) {
+          presWeightEl.textContent = 'Revisa el %';
+        }
+
+        if (Number.isNaN(avg) || avg < 1.0 || avg > 7.0) {
+          gradeEl.textContent = '—';
+          exactEl.textContent = '';
+          badgeEl.className = 'inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300';
+          badgeEl.textContent = 'Falta promedio';
+          msgEl.textContent = 'Ingresa tu promedio actual entre 1,0 y 7,0.';
+          barWrap.classList.add('hidden');
+          examState.lastSummaryText = '';
+          return;
+        }
+
+        if (Number.isNaN(wExam) || wExam <= 0 || wExam >= 100) {
+          gradeEl.textContent = '—';
+          exactEl.textContent = '';
+          badgeEl.className = 'inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300';
+          badgeEl.textContent = '% inválido';
+          msgEl.textContent = 'El porcentaje del examen debe ser mayor a 0% y menor a 100%.';
+          barWrap.classList.add('hidden');
+          examState.lastSummaryText = '';
+          return;
+        }
+
+        examWeightPct = wExam;
+        currentAccumulatedPoints = avg * ((100 - wExam) / 100);
+        contextDesc = `con promedio ${fmtCL(avg, 1)} y examen del ${wExam}%`;
+      } else {
+        let accW = 0;
+        let weightedSum = 0;
+        let hasInvalidGrade = false;
+
+        examState.rows.forEach((r) => {
+          const g = parseNum(r.grade);
+          const w = parseNum(r.weight);
+          const safeW = Number.isNaN(w) || w < 0 ? 0 : w;
+          if (safeW > 0) {
+            if (Number.isNaN(g) || g < 1.0 || g > 7.0) {
+              hasInvalidGrade = true;
+            } else {
+              weightedSum += g * (safeW / 100);
+            }
+          }
+          accW += safeW;
+        });
+
+        accW = cleanFloat(accW);
+        const remW = cleanFloat(100 - accW);
+        const partialAvg = accW > 0 ? weightedSum / (accW / 100) : 0;
+
+        document.getElementById('notasAccWeight').textContent = `${accW}%`;
+        document.getElementById('notasPartialAvg').textContent = hasInvalidGrade || accW === 0 ? '—' : fmtCL(partialAvg, 2);
+        const remBadge = document.getElementById('notasRemainingBadge');
+
+        if (accW > 100) {
+          remBadge.className = 'rounded-full bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-bold text-rose-300';
+          remBadge.textContent = `Sobran ${cleanFloat(accW - 100)}%`;
+          gradeEl.textContent = '—';
+          exactEl.textContent = '';
+          badgeEl.className = 'inline-flex items-center rounded-full border border-rose-500/35 bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-300';
+          badgeEl.textContent = 'Excede 100%';
+          msgEl.textContent = 'Tus notas suman más de 100%. Ajusta los porcentajes para calcular la nota faltante.';
+          barWrap.classList.add('hidden');
+          examState.lastSummaryText = '';
+          return;
+        }
+
+        if (hasInvalidGrade) {
+          remBadge.className = 'rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300';
+          remBadge.textContent = `Falta ${remW}%`;
+          gradeEl.textContent = '—';
+          exactEl.textContent = '';
+          badgeEl.className = 'inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300';
+          badgeEl.textContent = 'Faltan notas';
+          msgEl.textContent = 'Completa las notas (1,0 a 7,0) para calcular cuánto necesitas en lo que falta.';
+          barWrap.classList.add('hidden');
+          examState.lastSummaryText = '';
+          return;
+        }
+
+        if (Math.abs(remW) < 0.001) {
+          remBadge.className = 'rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300';
+          remBadge.textContent = 'Ramo completo (100%)';
+          labelEl.textContent = 'Tu promedio final ponderado';
+          const finalAvg = cleanFloat(weightedSum);
+          gradeEl.textContent = fmtCL(finalAvg, 1);
+          exactEl.textContent = `Exacto: ${fmtCL(finalAvg, 2)}`;
+          barWrap.classList.remove('hidden');
+          barEl.style.width = `${Math.max(0, Math.min(100, ((finalAvg - 1) / 6) * 100))}%`;
+
+          if (finalAvg >= targetVal) {
+            badgeEl.className = 'inline-flex items-center rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300';
+            badgeEl.textContent = 'Aprobado / Meta';
+            barEl.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300';
+            msgEl.textContent = `Con el 100% evaluado cerraste con ${fmtCL(finalAvg, 2)} (meta: ${fmtCL(targetVal, 1)}).`;
+            cardEl.className = 'rounded-3xl border border-emerald-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+          } else {
+            badgeEl.className = 'inline-flex items-center rounded-full border border-rose-500/35 bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-300';
+            badgeEl.textContent = 'Bajo meta';
+            barEl.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
+            msgEl.textContent = `Con el 100% evaluado tu promedio final es ${fmtCL(finalAvg, 2)}.`;
+            cardEl.className = 'rounded-3xl border border-rose-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+          }
+          examState.lastSummaryText = `📚 Mi promedio final ponderado es ${fmtCL(finalAvg, 1)} (exacto: ${fmtCL(finalAvg, 2)}).\n\nCalculado en CuantoSaco`;
+          return;
+        }
+
+        remBadge.className = 'rounded-full bg-blue-500/20 px-2.5 py-0.5 text-[11px] font-bold text-blue-300';
+        remBadge.textContent = `Falta ${remW}%`;
+        examWeightPct = remW;
+        currentAccumulatedPoints = weightedSum;
+        contextDesc = `con ${accW}% evaluado (prom. ${fmtCL(partialAvg, 1)}) y examen del ${remW}%`;
+      }
+
+      labelEl.textContent = `Nota necesaria en el examen (${examWeightPct}%)`;
+      const exactNeeded = cleanFloat((targetVal - currentAccumulatedPoints) / (examWeightPct / 100));
+      const maxAchievable = cleanFloat(currentAccumulatedPoints + 7.0 * (examWeightPct / 100));
+      barWrap.classList.remove('hidden');
+
+      if (exactNeeded <= 1.0) {
+        const minFinal = cleanFloat(currentAccumulatedPoints + 1.0 * (examWeightPct / 100));
+        gradeEl.textContent = '≤ 1,0';
+        exactEl.textContent = '';
+        badgeEl.className = 'inline-flex items-center rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300';
+        badgeEl.textContent = '¡Ya pasaste!';
+        msgEl.textContent = `¡Ya aseguraste el ${fmtCL(targetVal, 1)}! Incluso sacando un 1,0 cierras con ${fmtCL(minFinal, 2)}.`;
+        barEl.style.width = '8%';
+        barEl.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-emerald-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+        examState.lastSummaryText = `🎉 ¡Ya aseguré el ${fmtCL(targetVal, 1)}! (${contextDesc}, incluso con un 1,0 paso).\n\nCalculado en CuantoSaco`;
+        return;
+      }
+
+      if (exactNeeded > 7.0) {
+        gradeEl.textContent = fmtCL(exactNeeded, 1);
+        exactEl.textContent = '(máx. 7,0)';
+        badgeEl.className = 'inline-flex items-center rounded-full border border-rose-500/35 bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-300';
+        badgeEl.textContent = 'No alcanza';
+        msgEl.textContent = `No alcanza ni con un 7,0 (necesitarías un ${fmtCL(exactNeeded, 2)}). Sacando un 7,0 llegas como máximo a ${fmtCL(maxAchievable, 2)}.`;
+        barEl.style.width = '100%';
+        barEl.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-rose-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+        examState.lastSummaryText = `😬 Para llegar al ${fmtCL(targetVal, 1)} (${contextDesc}) necesitaría un ${fmtCL(exactNeeded, 1)}. Con un 7,0 llego a ${fmtCL(maxAchievable, 2)}.\n\nCalculado en CuantoSaco`;
+        return;
+      }
+
+      const safeOneDec = Math.min(7.0, Math.ceil(exactNeeded * 10 - 1e-6) / 10);
+      gradeEl.textContent = fmtCL(safeOneDec, 1);
+      exactEl.textContent = Math.abs(safeOneDec - exactNeeded) > 0.005 ? `Exacto: ${fmtCL(exactNeeded, 2)}` : '';
+
+      const barPct = Math.max(4, Math.min(100, ((safeOneDec - 1.0) / 6.0) * 100));
+      barEl.style.width = `${barPct}%`;
+
+      if (safeOneDec <= 4.0) {
+        badgeEl.className = 'inline-flex items-center rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300';
+        badgeEl.textContent = 'Tranquilo';
+        barEl.className = 'h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-emerald-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+      } else if (safeOneDec <= 5.5) {
+        badgeEl.className = 'inline-flex items-center rounded-full border border-blue-500/35 bg-blue-500/15 px-3 py-1.5 text-xs font-bold text-blue-300';
+        badgeEl.textContent = 'Alcanzable';
+        barEl.className = 'h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-blue-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+      } else {
+        badgeEl.className = 'inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300';
+        badgeEl.textContent = 'A darle con todo';
+        barEl.className = 'h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-300';
+        cardEl.className = 'rounded-3xl border border-amber-500/35 bg-[#121216] p-4 sm:p-5 transition-all duration-300';
+      }
+
+      msgEl.textContent = `Necesitas un ${fmtCL(safeOneDec, 1)} en el examen para cerrar con ${fmtCL(targetVal, 1)} (${contextDesc}).`;
+      examState.lastSummaryText = `📝 Necesito un ${fmtCL(safeOneDec, 1)} en el examen para cerrar con ${fmtCL(targetVal, 1)} (${contextDesc}).\n\nCalculado en CuantoSaco`;
+    }
+
+    function copyExamResult() {
+      if (!examState.lastSummaryText) {
+        showToast('Revisa las notas antes de copiar');
+        return;
+      }
+      copyToClipboard(examState.lastSummaryText, '¡Copiado para WhatsApp!');
+    }
+
+    /**
+     * =========================================================================
+     * 10. INICIALIZACIÓN AL CARGAR LA PÁGINA
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('ponderado');
+      renderAreaChips();
+      populateUniFilterDropdown();
+      selectCareer(appState.selectedCareerId, false);
+      switchExamMode('rapido');
+    });
+  </script>
+</body>
+</html>
